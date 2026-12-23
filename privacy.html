@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lutgo Mobile 隐私政策</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 18px 56px;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;color:#1d1d1f;background:#f5f5f7}
+main{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:34px 30px 40px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+h2{font-size:19px;margin:30px 0 8px;border-top:1px solid #e7e7ec;padding-top:22px}
+p,li{color:#33333a}
+li{margin:4px 0}
+a{color:#0a66c2}
+.meta{color:#6e6e73;font-size:14px;margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;border:1px solid #d1d1d6;border-radius:999px;padding:2px 9px;color:#6e6e73;margin-right:6px}
+footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-align:center}
+@media (prefers-color-scheme:dark){body{background:#0d0d10;color:#f2f2f7}main{background:#1c1c1f;box-shadow:none}p,li{color:#d6d6dd}h2{border-color:#323238}.meta,footer{color:#9a9aa3}.tag{border-color:#48484f;color:#a0a0aa}}
+@media (max-width:560px){body{padding:14px 10px 36px}main{padding:22px 18px 30px;border-radius:12px}h1{font-size:24px}h2{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Lutgo Mobile 隐私政策</h1>
+<p class="meta"><span class="tag">生效日期：2026 年 12 月 23 日</span><span class="tag">版本 1.0</span></p>
+<p class="meta">适用于 Lutgo Mobile 0.1.0 及后续 TestFlight 测试版，除非后续版本另有说明。</p>
+
+<h2>1. 概述</h2>
+<p>Lutgo Mobile（「本 App」）由赵云鹏（个人开发者，Lutgo；以下称「我们」）开发，是一款面向摄影爱好者的 iOS / iPadOS 本地工具：连接用户自己的兼容相机传输 RAW 文件，并在设备本地进行查看、调色与 JPG 导出。</p>
+<p><strong>核心原则：本 App 不收集你的个人信息，不设账号系统，不向我们的服务器上传你的照片或个人信息；所有导入/接收的 RAW、预览、显影参数和导出文件都在你的设备本地处理。</strong></p>
+
+<h2>2. 我们不收集的信息</h2>
+<ul>
+<li>不收集账号信息：本 App 没有注册、登录、用户名、手机号、邮箱绑定。</li>
+<li>不收集照片或文件内容：你从相机、文件或系统相册导入的 RAW/图片只保存在设备本地；我们不会收到副本。</li>
+<li>不收集设备标识符用于追踪：不接入广告、统计、崩溃上报或归因 SDK，不读取 IDFA/IDFV 用于追踪，不跨 App/网站追踪。</li>
+<li>不收集位置、通讯录、麦克风、健康等数据；App 不申请这些权限。</li>
+<li>无广告、无内购、无订阅、无云同步、无社交/社区功能。</li>
+</ul>
+
+<h2>3. 系统权限及用途</h2>
+<ul>
+<li><strong>相机（NSCameraUsageDescription）</strong>：扫描相机屏幕上的 Wi-Fi 连接二维码。仅用于实时识别二维码，不拍摄、不录制、不保存照片或视频。</li>
+<li><strong>蓝牙（NSBluetoothAlwaysUsageDescription）</strong>：发现附近的兼容索尼相机，用于无线连接/配对；不扫描无关设备用于广告或追踪。</li>
+<li><strong>本地网络（NSLocalNetworkUsageDescription）</strong>：与用户自己的相机建立 Wi-Fi PTP/IP 连接、接收无线 FTP 传输、在相机与设备间下载文件。只在你与相机处于同一局域网/相机热点时通信；关闭权限后相关无线功能不可用。</li>
+<li><strong>照片 · 仅添加（NSPhotoLibraryAddUsageDescription）</strong>：把导出的 JPG 保存到系统相册。不申请读取整个相册；从相册选择 RAW 使用系统 PhotosPicker，由你亲手选择文件，无需授予完整相册访问权。</li>
+<li><strong>无线热点配置（NEHotspotConfiguration）</strong>：扫描相机屏幕上的 Wi-Fi 二维码后，自动加入该相机的 Wi-Fi Direct 热点。需由你主动扫码/确认；使用 joinOnce 方式，仅本次会话，不长期保存该热点配置。</li>
+</ul>
+<p>你可以随时在 iOS/iPadOS「设置 → 隐私与安全性」或「设置 → Lutgo Mobile」中修改或关闭权限。关闭某项权限只会影响对应功能，不影响本地 RAW 显影与导出。</p>
+
+<h2>4. 本地保存的数据</h2>
+<ul>
+<li><strong>导入/下载的照片</strong>：保存在 App 的本地沙盒/收件箱中，供你查看和显影；可在 App 内删除单张照片，卸载 App 会删除沙盒内副本（已导出到系统相册的 JPG 仍保留在相册中）。</li>
+<li><strong>编辑参数/偏好</strong>：当前照片的调色状态、滤镜收藏等保存在设备本地偏好设置（UserDefaults）与应用数据中；卸载 App 即清除。</li>
+<li><strong>系统备份</strong>：若你开启 iCloud 设备备份或电脑备份，App 本地数据可能包含在由 Apple 或你所选的备份中；这由你的系统备份设置决定，不经过我们的服务器。</li>
+<li><strong>相机/相机卡中的原始文件</strong>不会被本 App 修改；导出文件写入系统相册。</li>
+</ul>
+<p>我们不会将上述本地数据上传到我们的服务器，也不会将其用于广告或出售。</p>
+
+<h2>5. TestFlight 测试版与 Apple 服务</h2>
+<p>通过 Apple TestFlight 分发测试版时，Apple 可能按其隐私政策处理你的 Apple ID、设备信息、安装/使用情况、崩溃日志及你选择的 Beta 反馈；这些由 Apple 按其条款提供给我们用于改进测试版本，详见 Apple 的隐私政策。若你主动通过邮件或 TestFlight 反馈联系我们，我们会收到你的邮箱地址和自愿提供的内容（文字、截图、录屏、设备/相机型号等），仅用于回复反馈、排查问题和改进产品。除上述自愿反馈与 Apple TestFlight 提供的数据外，本 App 不向开发者发送任何分析或追踪数据。</p>
+
+<h2>6. 我们不会出售、出租或共享你的个人信息</h2>
+<p>本 App 不收集个人信息，因而不存在向第三方出售、出租或共享个人信息的情形。若未来版本引入需要收集数据的功能（例如账号、云同步、统计分析），我们会在启用前更新本政策并（在需要时）征得你的同意。</p>
+
+<h2>7. 第三方框架与商标</h2>
+<p>本 App 使用 Apple 提供的系统框架（如 SwiftUI、ImageIO/CoreImage、Network、CoreBluetooth、ImageCaptureCore、PhotosUI 等），不集成第三方分析/广告 SDK，也不含开源第三方库分发（截至 0.1.0 构建；若后续引入第三方 SDK、LibRaw 等，我们会更新本政策与开源/许可说明）。</p>
+<p>Sony、Fujifilm 等名称仅用于说明文件格式兼容性与色彩风格；相关商标归各自权利人所有。本 App 与索尼、富士胶片无关联，亦未获其赞助或认可。</p>
+
+<h2>8. 儿童隐私</h2>
+<p>本 App 不以未满 14 周岁的儿童为目标用户，也不会有意收集儿童个人信息（本 App 本身不收集个人信息）。若你认为我们在你不知情的情况下接触了儿童信息，请通过下方邮箱联系我们。</p>
+
+<h2>9. 数据保留与安全</h2>
+<ul>
+<li>我们不在服务器留存你的照片或个人信息；本地数据保留到你在 App 内删除、卸载 App 或系统清除数据为止。</li>
+<li>请妥善保管你的设备锁屏密码与 Apple ID。请避免将高度敏感文件导入共享设备。</li>
+</ul>
+
+<h2>10. 你的权利</h2>
+<p>由于本 App 不收集你的个人信息，查询、更正、删除或导出个人信息的请求不适用于我们服务器上的数据；你可以在设备上直接删除照片、清空 App 数据或卸载 App。如对隐私有疑问或请求，仍可通过下方邮箱联系我们，我们会在合理期限内回复。</p>
+
+<h2>11. 第三方链接</h2>
+<p>本 App 当前不内嵌第三方网站、广告或社交登录。若未来加入外部链接，链接网站有自己的隐私政策，本政策不适用。</p>
+
+<h2>12. 政策更新</h2>
+<p>我们可能因功能变化或法律要求更新本政策；更新后会在此页面发布新版本并更新「生效日期」。重大变更会在 App 内或 App Store 页面合理提示。</p>
+
+<h2>13. 联系我们</h2>
+<p>开发者/主体：赵云鹏（个人开发者，Lutgo）<br>邮箱：zhaoyp997@gmail.com<br>隐私政策 URL：https://hearts-ace.github.io/lutgo-mobile/privacy.html</p>
+</main>
+<footer>Lutgo Mobile · <a href="support.html">支持</a></footer>
+</body>
+</html>
