@@ -4,7 +4,7 @@
 
 - 🌐 **双端下载落地页**：https://hearts-ace.github.io/lutgo-mobile/
 - 🍎 **iOS TestFlight 公开内测（`0.1.0 (2)`）**：https://testflight.apple.com/join/dzdsN6Gp
-- 🤖 **Android 内测版下载（`v0.1.1` · 蓝奏云高速）**：https://wwayb.lanzouw.com/iaFSt4kr6i7i
+- 🤖 **Android 内测版下载（`v0.1.1` · 蓝奏云高速）**：https://wwayb.lanzouw.com/s/lutgo （密码：`1111`）
 - 📦 **Android 备用直链（GitHub Release `v0.1.1`）**：[LutgoMobile-v0.1.1-release.apk](https://github.com/Hearts-Ace/lutgo-mobile/releases/download/v0.1.1/LutgoMobile-v0.1.1-release.apk)（[Release 页面](https://github.com/Hearts-Ace/lutgo-mobile/releases/tag/v0.1.1)）
 - 📖 **常见问题与连接指南**：[support.html](https://hearts-ace.github.io/lutgo-mobile/support.html)
 - 🔒 **隐私政策**：[privacy.html](https://hearts-ace.github.io/lutgo-mobile/privacy.html)
@@ -25,7 +25,7 @@
 
 > 系统要求：Android 8.0 及以上（无需 Google Play 服务，适配主流国产与海外手机/平板）
 
-1. **首选（国内高速）**：在系统浏览器打开蓝奏云直链 **[https://wwayb.lanzouw.com/iaFSt4kr6i7i](https://wwayb.lanzouw.com/iaFSt4kr6i7i)**（微信内请点右上角「在浏览器中打开」）。
+1. **首选（国内高速）**：在系统浏览器打开蓝奏云链接 **[https://wwayb.lanzouw.com/s/lutgo](https://wwayb.lanzouw.com/s/lutgo)**，输入密码 **`1111`** 下载（微信内请点右上角「在浏览器中打开」）。
 2. **备用（GitHub Release）**：直接下载 **[LutgoMobile-v0.1.1-release.apk](https://github.com/Hearts-Ace/lutgo-mobile/releases/download/v0.1.1/LutgoMobile-v0.1.1-release.apk)**，或在 **[v0.1.1 Release 页面](https://github.com/Hearts-Ace/lutgo-mobile/releases/tag/v0.1.1)** 查看更新说明与 SHA-256 校验值。
 3. 点击下载后的 **`LutgoMobile-v0.1.1-release.apk`** 安装；系统提示时允许「安装未知应用」即可。
 4. 支持 USB-C OTG 相机直连、扫码连热点、蓝牙快捷连接（支持索尼 A7M5 / A7R V 等机型 SSH 访问认证）、无线 FTP 边拍边传及本地 10-bit `.HIF` / RAW 实时显影。
