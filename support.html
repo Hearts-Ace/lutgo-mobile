@@ -14,8 +14,9 @@ h2{font-size:19px;margin:30px 0 8px;border-top:1px solid #e7e7ec;padding-top:22p
 p,li{color:#33333a}
 li{margin:4px 0}
 a{color:#0a66c2}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:rgba(127,127,127,.12);padding:1px 5px;border-radius:5px}
 .meta{color:#6e6e73;font-size:14px;margin:0 0 6px}
-.tag{display:inline-block;font-size:12px;border:1px solid #d1d1d6;border-radius:999px;padding:2px 9px;color:#6e6e73;margin-right:6px}
+.tag{display:inline-block;font-size:12px;border:1px solid #d1d1d6;border-radius:999px;padding:2px 9px;color:#6e6e73;margin:0 6px 4px 0}
 footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-align:center}
 @media (prefers-color-scheme:dark){body{background:#0d0d10;color:#f2f2f7}main{background:#1c1c1f;box-shadow:none}p,li{color:#d6d6dd}h2{border-color:#323238}.meta,footer{color:#9a9aa3}.tag{border-color:#48484f;color:#a0a0aa}}
 @media (max-width:560px){body{padding:14px 10px 36px}main{padding:22px 18px 30px;border-radius:12px}h1{font-size:24px}h2{font-size:17px}}
@@ -24,51 +25,65 @@ footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-alig
 <body>
 <main>
 <h1>Lutgo Mobile 支持</h1>
-<p class="meta"><span class="tag">当前版本 0.1.0 (1)</span><span class="tag">iPhone / iPad · iOS 17.0+</span></p>
-<p>遇到问题或有建议？请先看下面的常见问题，仍无法解决就发邮件给我们，并附上机型、iOS 版本、相机型号/固件、操作步骤和截图或录屏。</p>
+<p class="meta"><span class="tag">iOS 0.1.0 (2) / Android v0.1.1</span><span class="tag">iOS 17.0+ / Android 8.0+</span></p>
+<p>遇到问题或有建议？请先看下面的常见问题，仍无法解决就发邮件给我们，并附上手机型号、系统版本（iOS / Android）、相机型号/固件、操作步骤和截图或录屏。</p>
 
 <h2>没有索尼相机，可以试哪些功能？</h2>
-<p>可以完整试用本地 RAW 显影。打开 App →「联机」页 →「本地导入 RAW（无需连相机）」→「文件 / 读卡器」（副标题 ARW / DNG / SD 卡）从「文件」选一张 ARW（也可用「系统相册 RAW」）；或直接在「显影台」用文件夹/照片按钮导入。载入后可切换「索尼创意外观」「富士胶片模拟」滤镜，在「光影」「色彩/HSL」「细节/几何」中调色与裁剪，点右上角「导出 JPG」即可保存到系统相册。</p>
+<p>可以完整试用本地 RAW 与 <code>.HIF</code> 显影。打开 App →「联机」页 →「本地导入 RAW（无需连相机）」→「文件 / 读卡器」选择本地 <code>.ARW</code> / <code>.RAF</code> / <code>.DNG</code> 或索尼 10-bit 4:2:2 <code>.HIF</code>（也可用「系统相册」导入）；或直接在「显影台」用文件夹/照片按钮导入。载入后默认在「机内」档自动还原拍摄时的索尼创意外观 / 自定义 LUT 或富士胶片模拟，也可自由切换全部滤镜并在「光影」「色彩」「细节」「几何」中精细调色，最后一键导出并保存到系统相册。</p>
 
 <h2>支持哪些相机？</h2>
-<p>本 App 面向索尼 Alpha 系列中支持相应传输方式的机型（例如 A7R V、A7 IV、A6700 等）。不同机型与固件对 USB 卡槽/PC Remote、Wi‑Fi PTP/IP、FTP 推送、双卡槽、二维码/蓝牙的支援不同；某个连接方式能否使用，以你的机身、固件与线材实际表现为准。请通过下方邮箱告诉我们你的机型与结果。</p>
+<p>联机传图面向索尼 Alpha 系列中支持相应传输方式的机型（例如 A7M5、A7R V、A7 IV、A6700 等）。不同机型与固件对 USB 卡槽/PC Remote、Wi‑Fi PTP/IP、SSH 访问认证、FTP 推送、双卡槽、二维码/蓝牙的支持存在差异；某个连接方式能否使用，以你的机身、固件与线材实际表现为准。本地导入显影同时支持索尼 <code>.ARW</code> / <code>.HIF</code> 与富士 <code>.RAF</code>（含 GFX100RF 与 X-Trans 机型）。欢迎通过下方邮箱反馈你的机型与体验。</p>
 
-<h2>USB-C 连不上或看不到卡内照片？</h2>
+<h2>Android 版如何安装 APK？提示「未知来源」怎么办？</h2>
 <ul>
-<li>请使用支持数据传输的 USB‑C 线缆（不是仅充电线），并使用对应的转接头。</li>
-<li>确认相机已开机、卡已插入；USB‑C 选片与 PC Remote（边拍边传、遥控快门）是不同模式，按 App 内提示选择。</li>
-<li>重新插线；在系统设置中检查是否允许了相关权限；关闭再打开 App 后重试。</li>
+<li>国内推荐在系统浏览器打开 <a href="https://wwayb.lanzouw.com/iaFSt4kr6i7i" target="_blank" rel="noopener">蓝奏云高速下载链接</a> 获取 <code>LutgoMobile-v0.1.1-release.apk</code>（微信内打开请先点右上角「在浏览器中打开」）；也可使用备用 <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/download/v0.1.1/LutgoMobile-v0.1.1-release.apk" target="_blank" rel="noopener">GitHub Release 直链</a>（<a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/tag/v0.1.1" target="_blank" rel="noopener">查看 v0.1.1 校验值</a>）。</li>
+<li>点击 APK 安装时，若系统提示安全拦截或禁止安装未知应用，请在系统弹窗中为当前浏览器或文件管理器开启「允许安装未知应用」后继续。</li>
+<li>如设备此前安装过早期调试包导致「签名冲突 / 无法更新」，先卸载旧版再安装 <code>v0.1.1</code> 即可（已导出到相册的成片不受影响）。</li>
 </ul>
 
-<h2>Wi‑Fi / 相机热点连接失败？</h2>
+<h2>USB-C / OTG 连不上或看不到卡内照片？</h2>
 <ul>
-<li>Wi‑Fi PTP/IP 需在相机端关闭「访问认证（Access Authentication）」；本版本不支持 SSH 访问认证方式。若相机开启认证，请先在相机菜单关闭后再连接，或改用 USB‑C。</li>
-<li>扫码后若无法自动加入相机热点：请允许本地网络权限；也可按 App 显示的 SSID/密码在系统 Wi‑Fi 设置里手动连接相机热点，再回到 App 点连接按钮。</li>
-<li>确认手机与相机处于同一 Wi‑Fi 热点/局域网，且没有 VPN 或代理干扰。</li>
+<li>请使用支持数据传输的 USB‑C 线缆（不是仅充电线），并使用对应的 OTG 转接头。</li>
+<li>确认相机已开机、存储卡已插入；USB‑C 选片与 PC Remote（边拍边传、遥控快门）是不同模式，按 App 内提示在相机端切换 USB 连接模式。</li>
+<li><strong>Android 专项</strong>：插入相机后请点击系统弹窗「允许 Lutgo Mobile 访问该 USB 设备」；部分国产手机（如 OPPO / vivo / 一加 / Realme 等）需先在「系统设置 → 其他设置」中开启 <strong>OTG 连接</strong> 开关。</li>
+<li>若仍未识别，尝试重新插拔线缆、在系统设置检查相关权限，或完全退出 App 后重试。</li>
+</ul>
+
+<h2>Wi‑Fi / 相机热点 / 蓝牙与 SSH 访问认证连接失败？</h2>
+<ul>
+<li><strong>iOS（0.1.0）</strong>：Wi‑Fi PTP/IP 需在相机端关闭「访问认证（Access Authentication）」；当前 iOS 版本暂不支持 SSH 访问认证方式，若相机开启认证请先关闭或改用 USB‑C。</li>
+<li><strong>Android（v0.1.1）</strong>：已原生支持索尼 A7M5 / A7R V 等机型的<strong>扫码一键连 Wi‑Fi 热点、蓝牙快捷唤醒以及 SSH 访问认证（Access Authentication）联机</strong>。首次扫码或蓝牙配对时，请允许「相机」「附近设备 / 蓝牙」（Android 12 及以下系统按 Android 规范需授予位置权限以扫描 Wi‑Fi/蓝牙，本 App 不会记录或上传任何位置信息）。</li>
+<li>若扫码后系统未能自动加入相机热点：iOS 请确认已开启「本地网络」权限；两端均可按 App 显示的 SSID / 密码在系统 Wi‑Fi 设置中手动连接相机热点，再切回 App 点击连接。</li>
+<li>确认手机与相机处于同一局域网/热点，并暂时关闭 VPN 或网络代理。</li>
 </ul>
 
 <h2>无线 FTP 收件箱收不到照片？</h2>
 <ul>
-<li>在 App 内开启「无线 FTP 收件箱」，记下 App 显示的地址、端口、用户名与密码，把这些填到相机的 FTP 设置里。</li>
-<li><strong>保持 App 在前台、屏幕亮着</strong>（联机期间 App 会尽量防止自动锁屏）；App 切到后台时传输会暂停，回到前台会自动恢复。</li>
-<li>确认相机与手机连着同一网络；相机 FTP 模式为被动（PASV）时由 app 端接收来自相机的数据连接。</li>
+<li>在 App 内开启「无线 FTP 收件箱」，记下 App 显示的 IP 地址、端口、用户名与密码，完整填写到相机的 FTP 传输设置中。</li>
+<li><strong>iOS</strong>：请保持 App 在前台、屏幕常亮（联机期间 App 会尽量防止自动锁屏）；切后台时传输会暂停，回到前台自动恢复。</li>
+<li><strong>Android</strong>：开启 FTP 或联机后 App 会启动系统前台服务通知以保持后台稳定传图；若部分国产系统省电策略仍强杀后台，建议在电池设置中为 Lutgo Mobile 选择「无限制」。</li>
+<li>确认相机与手机连在同一热点/Wi‑Fi；相机 FTP 建议使用被动模式（PASV）。</li>
 </ul>
 
-<h2>如何保存导出照片？为什么没有相册读取权限？</h2>
-<p>点右上角「导出 JPG」，首次会让你允许「仅添加照片」，允许后成片会直接保存到系统相册。App 只申请添加权限；从相册导入时使用系统照片选择器，你亲手选中文件即可，不需要打开完整相册权限。若误点了拒绝，请到「设置 → Lutgo Mobile → 照片」改为允许添加。</p>
+<h2>支持索尼 10-bit 4:2:2 .HIF 吗？导出的照片保存在哪里？</h2>
+<ul>
+<li><strong>原生 .HIF 解码与多格式导出</strong>：Android <code>v0.1.1</code> 内置原生 10-bit 4:2:2 <code>.HIF</code> 解码器，可直接导入并套用滤镜调色；导出支持 <code>JPG</code>、<code>HEIF</code>、<code>PNG</code> 三种格式并保留完整 EXIF（Android 8.0+ 全机型均支持硬件/软件双轨 HEIF 编码，无需系统自带 HEIC 编码器）。</li>
+<li><strong>iOS 保存路径</strong>：点击右上角「导出 JPG」，首次授权「仅添加照片」后成片直接保存到系统「照片」相册；App 不申请完整相册读取权限（从相册导入使用系统 PhotosPicker 亲手勾选）。若误点拒绝，请在「设置 → Lutgo Mobile → 照片」改为允许添加。</li>
+<li><strong>Android 保存路径</strong>：导出的成品照片保存至系统相册 <code>Pictures/Lutgo</code> 目录，从相机卡槽下载的视频保存至 <code>Movies/Lutgo</code> 目录（Android 10+ 通过系统 MediaStore 自动写入；Android 8–9 首次导出时请允许存储写入权限）。</li>
+</ul>
 
 <h2>我的照片会被上传吗？</h2>
-<p>不会。所有 RAW 导入、显影和导出都在你的设备本地完成；本 App 没有账号、统计、广告、追踪或第三方 SDK，不会向开发者服务器上传你的照片或个人信息。详见 <a href="privacy.html">隐私政策</a>。</p>
+<p>不会。iOS 与 Android 双端的所有 RAW / HIF 导入、显影和导出均在你的设备本地离线完成；本 App 没有账号、统计、广告、追踪或第三方分析 SDK（Android 版亦无 Google Play 服务依赖），不会向开发者服务器上传你的照片或个人信息。详见 <a href="privacy.html">隐私政策</a>。</p>
 
 <h2>怎么删除导入的照片或数据？</h2>
-<p>在 App 内删除对应照片，或在编辑页使用删除按钮；卸载 App 会清除 App 沙盒中的导入副本、参数与偏好。已经保存到系统相册的成片不会被卸载删除，请在系统相册中自行管理。</p>
+<p>在 App 内删除对应照片，或在编辑页使用删除按钮；卸载 App 会清除 App 私有沙盒中的导入副本、调色参数与偏好。已经保存到系统相册（iOS「照片」或 Android <code>Pictures/Lutgo</code> / <code>Movies/Lutgo</code>）的成片不会被卸载删除，请在系统相册中自行管理。</p>
 
 <h2>TestFlight 测试版 90 天后过期怎么办？</h2>
-<p>TestFlight 的每个测试 build 有效期为 90 天，到期会提醒更新；收到新 build 后请在 TestFlight 中更新。内测版本可能仍有问题，请通过 TestFlight 的「发送 Beta 反馈」或邮件告诉我们。</p>
+<p>iOS TestFlight 的每个测试 build 有效期为 90 天，到期会提醒更新；收到新 build 后请在 TestFlight 中更新。Android 内测 APK 无 90 天过期限制，新版本将持续通过<a href="index.html">下载落地页</a>与微信测试群发布。</p>
 
 <h2>联系我们</h2>
-<p>反馈邮箱：zhaoyp997@gmail.com<br>隐私政策：<a href="privacy.html">privacy.html</a></p>
+<p>反馈邮箱：zhaoyp997@gmail.com<br>下载主页：<a href="index.html">index.html</a> · 隐私政策：<a href="privacy.html">privacy.html</a></p>
 </main>
-<footer>Lutgo Mobile · <a href="privacy.html">隐私政策</a></footer>
+<footer>Lutgo Mobile · <a href="index.html">下载页</a> · <a href="privacy.html">隐私政策</a></footer>
 </body>
 </html>

@@ -1,9 +1,11 @@
-# Lutgo Mobile · 移动端内测分发
+# Lutgo Mobile · iOS & Android 双端内测分发
 
-**索尼相机直连传图 & 硬件级 RAW 实时显影 App**（纯本地离线运行，零上传、无账号、无广告）。
+**相机直连传图 & 硬件级 16-bit 线性 RAW 实时显影 App**（纯本地离线运行，零上传、无账号、无广告）。
 
-- 🌐 **移动端下载落地页**：https://hearts-ace.github.io/lutgo-mobile/
-- 🍎 **iOS TestFlight 公开内测**：https://testflight.apple.com/join/dzdsN6Gp
+- 🌐 **双端下载落地页**：https://hearts-ace.github.io/lutgo-mobile/
+- 🍎 **iOS TestFlight 公开内测（`0.1.0 (2)`）**：https://testflight.apple.com/join/dzdsN6Gp
+- 🤖 **Android 内测版下载（`v0.1.1` · 蓝奏云高速）**：https://wwayb.lanzouw.com/iaFSt4kr6i7i
+- 📦 **Android 备用直链（GitHub Release `v0.1.1`）**：[LutgoMobile-v0.1.1-release.apk](https://github.com/Hearts-Ace/lutgo-mobile/releases/download/v0.1.1/LutgoMobile-v0.1.1-release.apk)（[Release 页面](https://github.com/Hearts-Ace/lutgo-mobile/releases/tag/v0.1.1)）
 - 📖 **常见问题与连接指南**：[support.html](https://hearts-ace.github.io/lutgo-mobile/support.html)
 - 🔒 **隐私政策**：[privacy.html](https://hearts-ace.github.io/lutgo-mobile/privacy.html)
 
@@ -16,6 +18,17 @@
 1. 在 App Store 安装苹果官方 **[TestFlight](https://apps.apple.com/app/testflight/id899247664)**。
 2. 用 iPhone Safari 打开内测链接：**[https://testflight.apple.com/join/dzdsN6Gp](https://testflight.apple.com/join/dzdsN6Gp)**。
 3. 点击「接受 / 安装」即可体验最新版 Lutgo Mobile（当前内测版：`0.1.0 (2)`）。
+
+---
+
+## 🤖 Android 内测安装（APK 直装）
+
+> 系统要求：Android 8.0 及以上（无需 Google Play 服务，适配主流国产与海外手机/平板）
+
+1. **首选（国内高速）**：在系统浏览器打开蓝奏云直链 **[https://wwayb.lanzouw.com/iaFSt4kr6i7i](https://wwayb.lanzouw.com/iaFSt4kr6i7i)**（微信内请点右上角「在浏览器中打开」）。
+2. **备用（GitHub Release）**：直接下载 **[LutgoMobile-v0.1.1-release.apk](https://github.com/Hearts-Ace/lutgo-mobile/releases/download/v0.1.1/LutgoMobile-v0.1.1-release.apk)**，或在 **[v0.1.1 Release 页面](https://github.com/Hearts-Ace/lutgo-mobile/releases/tag/v0.1.1)** 查看更新说明与 SHA-256 校验值。
+3. 点击下载后的 **`LutgoMobile-v0.1.1-release.apk`** 安装；系统提示时允许「安装未知应用」即可。
+4. 支持 USB-C OTG 相机直连、扫码连热点、蓝牙快捷连接（支持索尼 A7M5 / A7R V 等机型 SSH 访问认证）、无线 FTP 边拍边传及本地 10-bit `.HIF` / RAW 实时显影。
 
 ---
 
@@ -33,6 +46,7 @@
 
 ## ✨ 核心特性
 
-- **多种联机传图方式**：支持索尼 Alpha 相机 USB-C 直连选片 / PC Remote、Wi-Fi PTP/IP、无线 FTP 边拍边传，以及本地文件 / 读卡器 / 系统相册导入 RAW（`.ARW` / `.DNG`）。
-- **硬件级色彩管线**：完整还原相机 RAW 显影管线，内置多光源联合校准与跨机身色彩对齐，支持「索尼创意外观」与「富士胶片模拟」实时预览与直出。
+- **16-bit 线性 RAW 管线 & 机内外观 1:1 还原**：完整还原相机 RAW 显影管线，内置多光源联合校准与跨机身色彩对齐，自动读取并 1:1 还原「索尼创意外观 / 机内自定义 LUT」与「富士胶片模拟」，支持实时预览与切换。
+- **全场景联机传图方式**：支持索尼 Alpha 相机 USB-C 直连选片 / PC Remote、扫码一键连 Wi-Fi、蓝牙连接（Android 支持 SSH 访问认证）、无线 FTP 边拍边传，以及本地文件 / 读卡器 / 系统相册导入 RAW（`.ARW` / `.RAF` / `.DNG`）。
+- **原生 10-bit 4:2:2 `.HIF` 解码 & 多格式直出**：支持索尼 10-bit 4:2:2 `.HIF` 原生解码与调色，保留完整 EXIF 导出 `JPG` / `HEIF` / `PNG`（Android 8.0+ 全机型兼容硬件与软件双轨 HEIF 导出）。
 - **纯本地离线处理**：所有 RAW 解码、调色与导出均在设备端本地完成，不上传任何照片与隐私数据。

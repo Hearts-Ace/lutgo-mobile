@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lutgo Mobile · 内测下载与交流群</title>
-<meta name="description" content="Lutgo Mobile 索尼相机直连传图 & 硬件级 RAW 实时显影 App iOS TestFlight 公开内测与微信测试群。">
+<title>Lutgo Mobile · iOS &amp; Android 内测下载与交流群</title>
+<meta name="description" content="Lutgo Mobile 索尼相机直连传图 & 硬件级 16-bit 线性 RAW 实时显影 App：iOS TestFlight 0.1.0 (2) 与 Android v0.1.1 双端公开内测下载及微信测试群。">
 <style>
 :root{
   --bg:#0b0b0e;
@@ -48,7 +48,7 @@ h1{
 .sub{
   color:var(--muted);
   margin:0 auto;
-  max-width:440px;
+  max-width:460px;
   font-size:14.5px;
 }
 .card{
@@ -70,25 +70,71 @@ h1{
   color:var(--muted);
   font-size:14px;
 }
+.cta-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
 .btn-primary{
-  display:block;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
   width:100%;
   text-align:center;
   text-decoration:none;
   font-weight:600;
-  font-size:15.5px;
+  font-size:15px;
+  line-height:1.35;
   color:#111114;
   background:linear-gradient(135deg, var(--gold-hi), var(--gold));
-  padding:13px 18px;
+  padding:12px 14px;
   border-radius:12px;
   transition:transform .12s ease, opacity .12s ease;
 }
+.btn-primary small{
+  display:block;
+  font-size:11.5px;
+  font-weight:500;
+  color:rgba(17,17,20,.78);
+}
 .btn-primary:active{transform:scale(.98);opacity:.9}
+.sub-links{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid rgba(217,179,108,.24);
+  background:rgba(217,179,108,.06);
+  text-align:center;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.sub-links a{color:var(--gold);text-decoration:none;font-weight:500}
+.sub-links a:hover{text-decoration:underline}
+.platform-notes{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.platform-box{
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+}
+.platform-box h3{
+  margin:0 0 6px;
+  font-size:13.5px;
+  color:var(--ink);
+  font-weight:600;
+}
 .steps{
-  margin:14px 0 0;
+  margin:0;
   padding-left:18px;
   color:var(--muted);
-  font-size:13.5px;
+  font-size:13px;
 }
 .steps li{margin:4px 0}
 .steps a{color:var(--gold);text-decoration:none}
@@ -136,25 +182,55 @@ footer{
   color:var(--muted);
 }
 footer a{color:var(--gold);text-decoration:none;margin:0 8px}
+@media (max-width:500px){
+  .cta-grid{grid-template-columns:1fr}
+  .badge{font-size:11.5px;padding:4px 10px}
+}
 </style>
 </head>
 <body>
 <main>
   <section class="hero">
-    <span class="badge">iOS 公开内测 · 0.1.0 (2)</span>
+    <span class="badge">iOS 0.1.0 (2) · Android v0.1.1 公开内测</span>
     <h1>Lutgo Mobile</h1>
-    <p class="sub">索尼相机直连传图 & 硬件级 RAW 实时显影工具<br>100% 本地离线运算 · 零上传 · 无账号</p>
+    <p class="sub">相机直连传图 &amp; 硬件级 RAW 实时显影工具<br>100% 本地离线运算 · 零上传 · 无账号</p>
   </section>
 
   <section class="card">
-    <h2>🍎 iOS TestFlight 公开内测</h2>
-    <p>支持 iPhone / iPad（iOS 17.0+）。如在微信内打开，请点右上角「在 Safari 浏览器中打开」以直接唤起 TestFlight。</p>
-    <a class="btn-primary" href="https://testflight.apple.com/join/dzdsN6Gp" target="_blank" rel="noopener">立即加入 iOS TestFlight 内测</a>
-    <ol class="steps">
-      <li>先在 App Store 安装官方 <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">TestFlight</a>。</li>
-      <li>点击上方按钮进入公开测试页，点击「接受 / 安装」。</li>
-      <li>无相机也可使用「本地导入 RAW」体验完整显影管线。</li>
-    </ol>
+    <h2>📲 iOS &amp; Android 双端公开内测</h2>
+    <p>选择对应平台立即体验。如在微信内打开，请点右上角「在浏览器 / Safari 中打开」以顺畅下载或唤起 TestFlight。</p>
+    <div class="cta-grid">
+      <a class="btn-primary" href="https://testflight.apple.com/join/dzdsN6Gp" target="_blank" rel="noopener">
+        <span>🍎 加入 iOS TestFlight</span>
+        <small>iOS 17.0+ · 0.1.0 (2)</small>
+      </a>
+      <a class="btn-primary" href="https://wwayb.lanzouw.com/iaFSt4kr6i7i" target="_blank" rel="noopener">
+        <span>🤖 下载 Android 内测版 (v0.1.1)</span>
+        <small>Android 8.0+ · 蓝奏云高速下载</small>
+      </a>
+    </div>
+    <div class="sub-links">
+      Android 备用下载：<a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/download/v0.1.1/LutgoMobile-v0.1.1-release.apk" target="_blank" rel="noopener">GitHub Release 直链 APK</a> · <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/tag/v0.1.1" target="_blank" rel="noopener">查看 v0.1.1 更新日志与校验值</a>
+    </div>
+
+    <div class="platform-notes">
+      <div class="platform-box">
+        <h3>🍎 iOS / iPadOS 安装说明（TestFlight · 0.1.0 (2)）</h3>
+        <ol class="steps">
+          <li>先在 App Store 安装官方 <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">TestFlight</a>（需 iOS 17.0 及以上）。</li>
+          <li>点击上方按钮进入公开测试页，点击「接受 / 安装」。</li>
+          <li>无相机也可使用「本地导入 RAW」体验完整显影管线。</li>
+        </ol>
+      </div>
+      <div class="platform-box">
+        <h3>🤖 Android 安装说明（APK 直装 · v0.1.1）</h3>
+        <ol class="steps">
+          <li>支持 Android 8.0 及以上，无需 Google Play 服务，适配主流国产与海外机型。</li>
+          <li>国内推荐点击上方<strong>蓝奏云高速下载</strong>获取 <code>LutgoMobile-v0.1.1-release.apk</code>；海外或需校验完整性可使用 <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/download/v0.1.1/LutgoMobile-v0.1.1-release.apk" target="_blank" rel="noopener">GitHub Release 直链</a>（安装时请允许「安装未知应用」）。</li>
+          <li>原生支持 USB-C OTG 传图、扫码连热点、蓝牙 SSH 认证与本地 10-bit <code>.HIF</code> / RAW 显影。</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -169,9 +245,10 @@ footer a{color:var(--gold);text-decoration:none;margin:0 8px}
   <section class="card">
     <h2>✨ 核心亮点</h2>
     <ul class="features">
-      <li><strong>多模式直连传图</strong>支持索尼 Alpha 相机 USB-C 选片 / PC Remote、Wi-Fi PTP/IP、无线 FTP 边拍边传及本地读卡器导入 RAW。</li>
-      <li><strong>硬件级色彩管线</strong>多光源联合校准与跨机身色彩对齐，内置索尼创意外观与富士胶片模拟，手机端实时出片。</li>
-      <li><strong>纯本地零上传</strong>无服务器、无追踪、无广告，所有 RAW 解码与导出均在手机本地完成。</li>
+      <li><strong>16-bit 线性 RAW 管线 &amp; 机内外观 1:1 还原</strong>多光源联合校准与跨机身色彩对齐，自动读取并还原索尼创意外观 / 机内自定义 LUT 与富士胶片模拟，手机端实时切换与调色。</li>
+      <li><strong>USB-C / 无线扫码蓝牙 / FTP 全场景传图</strong>支持索尼 Alpha 相机 USB-C 选片 / PC Remote、扫码一键连 Wi-Fi、蓝牙配对（Android 支持 SSH 访问认证）、无线 FTP 边拍边传及本地读卡器导入。</li>
+      <li><strong>原生 10-bit 4:2:2 .HIF 解码 &amp; 多格式直出</strong>支持索尼 .ARW、富士 .RAF、.DNG 及 10-bit 4:2:2 .HIF 原生解码，保留 EXIF 导出 JPG / HEIF / PNG（Android 8.0+ 全机型支持 HEIF 导出）。</li>
+      <li><strong>纯本地零上传</strong>无服务器、无账号、无追踪、无广告，所有 RAW 解码、显影与导出均在设备本地离线完成。</li>
     </ul>
   </section>
 
