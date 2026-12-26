@@ -4,6 +4,7 @@
 
 - 🌐 **双端下载落地页**：https://hearts-ace.github.io/lutgo-mobile/
 - 🍎 **iOS TestFlight 公开内测（`0.1.0 (2)`）**：https://testflight.apple.com/join/dzdsN6Gp
+- ▶️ **Android Google Play 封闭式内测**：[① 加入测试群组](https://groups.google.com/g/lutgo-mobile-testers) → [② 成为测试人员](https://play.google.com/apps/testing/com.lutgo.lutgo) → [③ Google Play 下载](https://play.google.com/store/apps/details?id=com.lutgo.lutgo)
 - 🤖 **Android 内测版下载（蓝奏云高速）**：https://wwayb.lanzouw.com/s/lutgo （密码：`1111`）
 - 📦 **Android 备用下载（GitHub Releases）**：[最新版 Release 与 APK 下载](https://github.com/Hearts-Ace/lutgo-mobile/releases/latest)
 - 📖 **常见问题与连接指南**：[support.html](https://hearts-ace.github.io/lutgo-mobile/support.html)
@@ -21,9 +22,19 @@
 
 ---
 
-## 🤖 Android 内测安装（APK 直装）
+## 🤖 Android 内测安装
 
-> 系统要求：Android 8.0 及以上（无需 Google Play 服务，适配主流国产与海外手机/平板）
+> 系统要求：Android 8.0 及以上（适配主流国产与海外手机/平板，无需 Google Play 服务亦可直装）
+
+### 方式一：Google Play 封闭式内测（海外 / 有 Google Play 环境推荐）
+
+1. **① 加入测试群组**：打开 **[https://groups.google.com/g/lutgo-mobile-testers](https://groups.google.com/g/lutgo-mobile-testers)** 并点击「加入群组」。
+2. **② 成为测试人员**：打开 **[https://play.google.com/apps/testing/com.lutgo.lutgo](https://play.google.com/apps/testing/com.lutgo.lutgo)**，点击「成为测试人员（Become a tester）」。
+3. **③ Google Play 下载**：前往 **[https://play.google.com/store/apps/details?id=com.lutgo.lutgo](https://play.google.com/store/apps/details?id=com.lutgo.lutgo)** 安装并自动获取后续更新。
+
+> 提示：请确保浏览器与手机 Google Play 商店登录**同一个 Gmail 账号**；如设备此前装过本地签名 APK，切换至 Google Play 版本前请先卸载旧版（已导出到相册的成片不受影响）；保持安装 14 天即可助力 Lutgo Mobile 正式上架 Google Play！
+
+### 方式二：APK 直装（国内高速 / 无 Google Play 环境推荐）
 
 1. **首选（国内高速）**：在系统浏览器打开蓝奏云链接 **[https://wwayb.lanzouw.com/s/lutgo](https://wwayb.lanzouw.com/s/lutgo)**，输入密码 **`1111`** 下载（微信内请点右上角「在浏览器中打开」）。
 2. **备用（GitHub Release）**：前往 **[GitHub Releases 最新版页面](https://github.com/Hearts-Ace/lutgo-mobile/releases/latest)** 直接下载最新 APK 并查看更新说明与 SHA-256 校验值。
