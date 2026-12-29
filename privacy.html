@@ -1,14 +1,31 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-active-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lutgo Mobile 隐私政策</title>
+<script>
+(function(){
+  try{
+    var p=new URLSearchParams(location.search).get('lang');
+    var s=localStorage.getItem('lutgo_lang');
+    var l=(p==='en'||p==='zh')?p:((s==='en'||s==='zh')?s:(/^zh/i.test(navigator.language||'')?'zh':'en'));
+    document.documentElement.setAttribute('data-active-lang',l);
+    document.documentElement.lang=(l==='en')?'en':'zh-CN';
+  }catch(e){}
+})();
+</script>
 <style>
 :root{color-scheme:light dark}
 *{box-sizing:border-box}
+html[data-active-lang="en"] [data-lang="zh"],
+html[data-active-lang="zh"] [data-lang="en"]{display:none !important}
 body{margin:0;padding:32px 18px 56px;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;color:#1d1d1f;background:#f5f5f7}
-main{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:34px 30px 40px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+main{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:24px 30px 40px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.top-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.lang-pill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#f0f0f5;border:1px solid #d1d1d6}
+.lang-pill button{appearance:none;border:0;background:transparent;color:#6e6e73;font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang-pill button[aria-pressed="true"]{background:#1d1d1f;color:#fff}
 h1{font-size:28px;line-height:1.3;margin:0 0 6px}
 h2{font-size:19px;margin:30px 0 8px;border-top:1px solid #e7e7ec;padding-top:22px}
 h3{font-size:15.5px;margin:16px 0 6px;color:#1d1d1f}
@@ -19,26 +36,46 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .meta{color:#6e6e73;font-size:14px;margin:0 0 6px}
 .tag{display:inline-block;font-size:12px;border:1px solid #d1d1d6;border-radius:999px;padding:2px 9px;color:#6e6e73;margin:0 6px 4px 0}
 footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-align:center}
-@media (prefers-color-scheme:dark){body{background:#0d0d10;color:#f2f2f7}main{background:#1c1c1f;box-shadow:none}h3{color:#f2f2f7}p,li{color:#d6d6dd}h2{border-color:#323238}.meta,footer{color:#9a9aa3}.tag{border-color:#48484f;color:#a0a0aa}}
-@media (max-width:560px){body{padding:14px 10px 36px}main{padding:22px 18px 30px;border-radius:12px}h1{font-size:24px}h2{font-size:17px}}
+@media (prefers-color-scheme:dark){
+  body{background:#0d0d10;color:#f2f2f7}
+  main{background:#1c1c1f;box-shadow:none}
+  .lang-pill{background:#28282e;border-color:#48484f}
+  .lang-pill button{color:#a0a0aa}
+  .lang-pill button[aria-pressed="true"]{background:#d9b36c;color:#111114}
+  h3{color:#f2f2f7}
+  p,li{color:#d6d6dd}
+  h2{border-color:#323238}
+  .meta,footer{color:#9a9aa3}
+  .tag{border-color:#48484f;color:#a0a0aa}
+}
+@media (max-width:560px){body{padding:14px 10px 36px}main{padding:18px 18px 30px;border-radius:12px}h1{font-size:24px}h2{font-size:17px}}
 </style>
 </head>
 <body>
 <main>
+<div class="top-bar">
+  <div class="lang-pill" role="group" aria-label="Language switch">
+    <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<!-- ==================== CHINESE ==================== -->
+<div data-lang="zh">
 <h1>Lutgo Mobile 隐私政策</h1>
-<p class="meta"><span class="tag">生效日期：2026 年 12 月 25 日</span><span class="tag">版本 1.1</span></p>
-<p class="meta">适用于 Lutgo Mobile iOS / iPadOS（TestFlight 测试版及后续版本）与 Lutgo Mobile Android（公开内测及后续正式版），除非后续版本另有说明。</p>
+<p class="meta"><span class="tag">生效日期：2026 年 12 月 29 日</span><span class="tag">版本 1.2</span></p>
+<p class="meta">适用于 Lutgo Mobile iOS / iPadOS（TestFlight 测试版及后续版本）与 Lutgo Mobile Android（Google Play 封闭式内测、公开内测及后续正式版），除非后续版本另有说明。</p>
 
 <h2>1. 概述</h2>
-<p>Lutgo Mobile（「本 App」）由赵云鹏（个人开发者，Lutgo；以下称「我们」）开发，是一款面向摄影爱好者的 iOS / iPadOS 与 Android 本地工具：连接用户自己的兼容相机传输 RAW、HIF 与照片/视频文件，并在设备本地进行查看、显影调色与 JPG / HEIF / PNG 导出。</p>
-<p><strong>核心原则：本 App 纯本地离线运行，不收集你的个人信息，不设账号系统，不集成任何统计/广告/Google Play 服务（GMS）遥测 SDK，不向我们的服务器上传你的照片或个人信息；所有导入/接收的文件、预览、显影参数和导出成片均在你的设备本地处理。</strong></p>
+<p>Lutgo Mobile（「本 App」）由赵云鹏（个人开发者，Lutgo；以下称「我们」）开发，是一款面向摄影爱好者的 iOS / iPadOS 与 Android 本地工具：连接用户自己的兼容相机（索尼 Alpha 与富士相机）传输 RAW、HIF 与照片/视频文件，并在设备本地进行查看、显影调色与 JPG / HEIF / PNG 导出。</p>
+<p><strong>核心原则：本 App 纯本地离线运行，不收集你的个人信息，不设账号系统，不集成任何统计/广告/Google Play 服务（GMS）遥测 SDK，不向我们的服务器上传你的照片或个人信息；所有导入/接收的文件、预览、显影参数、可选本地 GPS EXIF 标记和导出成片均在你的设备本地处理。</strong></p>
 
 <h2>2. 我们不收集的信息</h2>
 <ul>
 <li>不收集账号信息：本 App 没有注册、登录、用户名、手机号、邮箱绑定。</li>
 <li>不收集照片或文件内容：你从相机、文件或系统相册导入的 RAW / HIF / 图片 / 视频只保存在设备本地；我们不会收到副本。</li>
 <li>不收集设备标识符用于追踪：不接入广告、统计、崩溃上报、归因或 Google Play 服务（GMS）SDK，不读取 IDFA / IDFV / OAID / Android ID 用于追踪，不跨 App/网站追踪。</li>
-<li>不收集位置、通讯录、麦克风、通话记录、健康等个人数据；即使在部分旧版 Android 系统因扫描 Wi‑Fi/蓝牙而由系统框架要求位置权限，本 App 亦绝不读取、存储或上传你的地理位置。</li>
+<li>不收集通讯录、麦克风、通话记录、健康等个人数据，不采集后台位置；即使用户在设置中主动开启可选的前台「边拍边传 GPS 地理标记」，坐标也仅在设备本地写入用户自己照片的 EXIF，绝不上传至任何服务器。</li>
 <li>无广告、无内购、无订阅、无云同步、无社交/社区功能。</li>
 </ul>
 
@@ -47,7 +84,7 @@ footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-alig
 <h3>iOS / iPadOS 权限</h3>
 <ul>
 <li><strong>相机（NSCameraUsageDescription）</strong>：扫描相机屏幕上的 Wi-Fi 连接二维码。仅用于实时识别二维码，不拍摄、不录制、不保存照片或视频。</li>
-<li><strong>蓝牙（NSBluetoothAlwaysUsageDescription）</strong>：发现附近的兼容索尼相机，用于无线连接/配对；不扫描无关设备用于广告或追踪。</li>
+<li><strong>蓝牙（NSBluetoothAlwaysUsageDescription）</strong>：发现附近的兼容相机（索尼 / 富士），用于无线连接/配对；不扫描无关设备用于广告或追踪。</li>
 <li><strong>本地网络（NSLocalNetworkUsageDescription）</strong>：与用户自己的相机建立 Wi-Fi PTP/IP 连接、接收无线 FTP 传输、在相机与设备间下载文件。只在你与相机处于同一局域网/相机热点时通信；关闭权限后相关无线功能不可用。</li>
 <li><strong>照片 · 仅添加（NSPhotoLibraryAddUsageDescription）</strong>：把导出的 JPG 保存到系统相册。不申请读取整个相册；从相册选择 RAW 使用系统 PhotosPicker，由你亲手选择文件，无需授予完整相册访问权。</li>
 <li><strong>无线热点配置（NEHotspotConfiguration）</strong>：扫描相机屏幕上的 Wi-Fi 二维码，或点击蓝牙连接附近相机后，自动加入该相机的 Wi-Fi Direct 热点。需由你主动扫码或点击连接并确认；使用 joinOnce 方式，仅本次会话，不长期保存该热点配置。</li>
@@ -57,25 +94,26 @@ footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-alig
 <ul>
 <li><strong>USB Host（USB 设备访问）</strong>：通过 USB‑C / OTG 线缆与你自己的相机建立 PTP / PC Remote 直连，浏览卡内照片并传输到本地。</li>
 <li><strong>相机（CAMERA）</strong>：仅用于实时扫描相机屏幕上的 Wi‑Fi 连接二维码，不拍摄、不录制、不保存照片或视频。</li>
-<li><strong>蓝牙与附近 Wi‑Fi 设备（BLUETOOTH_SCAN / BLUETOOTH_CONNECT / NEARBY_WIFI_DEVICES；Android 12 及以下兼容蓝牙/Wi‑Fi 扫描所需的系统位置权限）</strong>：仅用于发现附近兼容相机及连接相机 Wi‑Fi Direct 热点；已在权限声明中标注 <code>neverForLocation</code>，绝不采集或上传任何位置信息。</li>
-<li><strong>本地网络与前台服务（ACCESS_WIFI_STATE / CHANGE_WIFI_STATE / INTERNET / FOREGROUND_SERVICE）</strong>：仅用于与同一局域网/热点内的相机建立 PTP/IP、SSH 访问认证隧道及无线 FTP 收件箱通信（不连接开发者服务器）；前台通知服务用于在联机传图时防止系统中断传输。</li>
-<li><strong>本地媒体写入与系统文件选择（MediaStore / 系统 SAF 选择器 / Android 8–9 存储写入权限）</strong>：仅用于导入你主动选择的本地 RAW / HIF / 照片文件，以及将导出照片写入 <code>Pictures/Lutgo</code>、将下载视频写入 <code>Movies/Lutgo</code>。</li>
+<li><strong>蓝牙与附近 Wi‑Fi 设备（BLUETOOTH_SCAN / BLUETOOTH_CONNECT / NEARBY_WIFI_DEVICES）</strong>：仅用于发现附近兼容相机（索尼 / 富士）及连接相机 Wi‑Fi Direct 热点；在 Android 12+ 上声明了 <code>neverForLocation</code>。</li>
+<li><strong>可选前台定位（ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION，默认关闭）</strong>：仅在两种情况下使用：① 用户主动在「设置」中开启「边拍边传 GPS 地理标记」时，仅在前台将当前经纬度写入本地接收照片的 EXIF / 侧车文件；② Android 12 及以下系统扫描蓝牙/Wi‑Fi 设备的系统要求。本 App <strong>绝不声明也不使用后台定位（ACCESS_BACKGROUND_LOCATION）或定位前台服务（FOREGROUND_SERVICE_LOCATION）</strong>，亦绝不上传任何位置信息。</li>
+<li><strong>本地网络与连接设备前台服务（ACCESS_WIFI_STATE / CHANGE_WIFI_STATE / INTERNET / FOREGROUND_SERVICE_CONNECTED_DEVICE）</strong>：仅用于与同一局域网/热点内的相机建立 PTP/IP、SSH 访问认证隧道及无线 FTP 收件箱通信（不连接开发者服务器）；仅使用 <code>connectedDevice</code> 前台服务以在联机传图时防止系统中断传输。</li>
+<li><strong>本地媒体写入与系统文件选择（MediaStore / 系统 SAF 选择器 / Android 8–9 存储写入权限）</strong>：不申请广泛相册读取权限（<code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_VIDEO</code>）；仅通过系统文件/图片选择器导入你主动选择的文件，并将导出照片写入 <code>Pictures/Lutgo</code>、将下载视频写入 <code>Movies/Lutgo</code>。</li>
 </ul>
 
-<p>你可以随时在 iOS/iPadOS 或 Android 的系统「设置」中修改或关闭任一权限。关闭某项联机权限只会影响对应连接方式，不影响本地 RAW / HIF 显影与导出。</p>
+<p>你可以随时在 iOS/iPadOS 或 Android 的系统「设置」中修改或关闭任一权限。关闭某项联机或定位权限只会影响对应功能，不影响本地 RAW / HIF 显影与导出。</p>
 
 <h2>4. 本地保存的数据</h2>
 <ul>
-<li><strong>导入/下载的照片</strong>：保存在 App 的本地私有沙盒/收件箱中，供你查看和显影；可在 App 内删除单张照片，卸载 App 会删除沙盒内副本（已导出到系统相册或 <code>Pictures/Lutgo</code> / <code>Movies/Lutgo</code> 的成片仍保留在相册中）。</li>
-<li><strong>编辑参数/偏好</strong>：当前照片的调色状态、滤镜收藏与导出选项等保存在设备本地偏好设置（iOS UserDefaults / Android SharedPreferences）与应用私有数据中；卸载 App 或清除应用数据即清除。</li>
+<li><strong>导入/下载的照片</strong>：保存在 App 的本地私有沙盒/收件箱中，供你查看和显影；可在 App 内删除单张或批量删除照片，卸载 App 会删除沙盒内副本（已导出到系统相册或 <code>Pictures/Lutgo</code> / <code>Movies/Lutgo</code> 的成片仍保留在相册中）。</li>
+<li><strong>编辑参数/图库星标/偏好</strong>：每张照片的调色侧车文件、星标与修改/导出状态标记、滤镜收藏与导出选项等保存在设备本地偏好设置（iOS UserDefaults / Android SharedPreferences）与应用私有数据中；卸载 App 或清除应用数据即清除。</li>
 <li><strong>系统备份</strong>：若你开启 iCloud、Android 系统备份或电脑备份，App 本地数据可能包含在你所选的系统备份中；这由你的系统备份设置决定，不经过我们的服务器。</li>
 <li><strong>相机/相机卡中的原始文件</strong>不会被本 App 修改；导出文件写入系统相册。</li>
 </ul>
 <p>我们不会将上述本地数据上传到我们的服务器，也不会将其用于广告或出售。</p>
 
 <h2>5. 分发渠道与反馈</h2>
-<p>iOS 版本通过 Apple TestFlight 分发时，Apple 可能按其隐私政策处理你的 Apple ID、设备信息、安装/使用情况、崩溃日志及你选择的 Beta 反馈；这些由 Apple 按其条款提供给我们用于改进测试版本，详见 Apple 的隐私政策。Android 内测 APK 通过第三方下载链接（如蓝奏云或 GitHub Releases）分发时，网页下载过程适用相应平台的条款；安装运行后本 App 不向任何分发平台或开发者回传数据。</p>
-<p>若你主动通过邮件、微信测试群或 TestFlight 反馈联系我们，我们会收到你自愿提供的内容（文字、截图、录屏、设备/相机型号等），仅用于回复反馈、排查问题和改进产品。除上述自愿反馈与 Apple TestFlight 提供的数据外，本 App 不向开发者发送任何分析或追踪数据。</p>
+<p>iOS 版本通过 Apple TestFlight 分发时，Apple 可能按其隐私政策处理你的 Apple ID、设备信息、安装/使用情况、崩溃日志及你选择的 Beta 反馈；这些由 Apple 按其条款提供给我们用于改进测试版本，详见 Apple 的隐私政策。Android 版本通过 Google Play 封闭式内测分发时，商店分发与崩溃报告适用 Google Play 条款；通过第三方下载链接（如蓝奏云或 GitHub Releases）分发时，网页下载过程适用相应平台的条款；安装运行后本 App 不向任何分发平台或开发者回传数据。</p>
+<p>若你主动通过邮件、GitHub Issues、微信测试群或 TestFlight 反馈联系我们，我们会收到你自愿提供的内容（文字、截图、录屏、设备/相机型号等），仅用于回复反馈、排查问题和改进产品。除上述自愿反馈与平台自身提供的商店诊断外，本 App 不向开发者发送任何分析或追踪数据。</p>
 
 <h2>6. 我们不会出售、出租或共享你的个人信息</h2>
 <p>本 App 不收集个人信息，因而不存在向第三方出售、出租或共享个人信息的情形。若未来版本引入需要收集数据的功能（例如账号、云同步、统计分析），我们会在启用前更新本政策并（在需要时）征得你的同意。</p>
@@ -105,14 +143,144 @@ footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-alig
 <p>由于本 App 不收集你的个人信息，查询、更正、删除或导出个人信息的请求不适用于我们服务器上的数据；你可以在设备上直接删除照片、清空 App 数据或卸载 App。如对隐私有疑问或请求，仍可通过下方邮箱联系我们，我们会在合理期限内回复。</p>
 
 <h2>11. 第三方链接</h2>
-<p>本 App 当前不内嵌第三方网站、广告或社交登录。若未来加入外部链接，链接网站有自己的隐私政策，本政策不适用。</p>
+<p>本 App 当前不内嵌第三方网站、广告或社交登录。若从设置页主动点击隐私政策或帮助链接，将跳转至外部浏览器打开，适用相应网页条款。</p>
 
 <h2>12. 政策更新</h2>
 <p>我们可能因功能变化或法律要求更新本政策；更新后会在此页面发布新版本并更新「生效日期」。重大变更会在 App 内或下载页合理提示。</p>
 
 <h2>13. 联系我们</h2>
 <p>开发者/主体：赵云鹏（个人开发者，Lutgo）<br>邮箱：zhaoyp997@gmail.com<br>隐私政策 URL：https://hearts-ace.github.io/lutgo-mobile/privacy.html</p>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div data-lang="en">
+<h1>Lutgo Mobile Privacy Policy</h1>
+<p class="meta"><span class="tag">Effective Date: December 29, 2026</span><span class="tag">Version 1.2</span></p>
+<p class="meta">Applies to Lutgo Mobile for iOS / iPadOS (TestFlight beta and future releases) and Lutgo Mobile for Android (Google Play Closed Testing, public beta, and future production releases), unless stated otherwise.</p>
+
+<h2>1. Overview</h2>
+<p>Lutgo Mobile ("the App") is developed by Yunpeng Zhao (independent developer, Lutgo; "we" or "us"). It is a local offline photography utility for iOS / iPadOS and Android that connects directly to your compatible Sony Alpha and Fujifilm cameras to transfer RAW, HIF, photo, and video files, and perform on-device 16-bit RAW develop and JPG / HEIF / PNG export.</p>
+<p><strong>Core Principle: Lutgo Mobile runs 100% locally and offline. We do not collect your personal information, have no account system, integrate zero analytics, advertising, or Google Play Services (GMS) telemetry SDKs, and never upload your photos or personal data to our servers. All imported/tethered files, previews, edit parameters, optional local GPS EXIF tags, and exported images are processed exclusively on your device.</strong></p>
+
+<h2>2. Information We Do Not Collect</h2>
+<ul>
+<li><strong>No account data</strong>: There is no sign-up, login, username, phone number, or email account binding.</li>
+<li><strong>No photos or media files</strong>: RAW / HIF / photo / video files imported from your camera, files, or gallery stay strictly on your device; we never receive copies.</li>
+<li><strong>No tracking identifiers</strong>: No ad, analytics, crash-reporting, attribution, or GMS telemetry SDKs; we never read IDFA, IDFV, OAID, or Android ID for tracking and never track you across apps or websites.</li>
+<li><strong>No personal sensors or background location</strong>: We do not access contacts, microphone, call logs, or health data, and never collect background location. If you explicitly opt in to foreground Live Tether GPS Geotagging in Settings, coordinates are written solely into your own local photo EXIF and are never uploaded.</li>
+<li><strong>No ads, in-app purchases, subscriptions, cloud sync, or social feeds.</strong></li>
+</ul>
+
+<h2>3. Permissions &amp; How They Are Used</h2>
+
+<h3>iOS / iPadOS Permissions</h3>
+<ul>
+<li><strong>Camera (<code>NSCameraUsageDescription</code>)</strong>: Used solely to scan your camera's Wi‑Fi QR code in real time; never captures, records, or saves photos/videos.</li>
+<li><strong>Bluetooth (<code>NSBluetoothAlwaysUsageDescription</code>)</strong>: Discovers nearby compatible Sony and Fujifilm cameras for wireless pairing and wake; never scans unrelated devices for ads or tracking.</li>
+<li><strong>Local Network (<code>NSLocalNetworkUsageDescription</code>)</strong>: Communicates with your own camera over Wi‑Fi PTP/IP or Wireless FTP on the same LAN/camera hotspot.</li>
+<li><strong>Photos · Add Only (<code>NSPhotoLibraryAddUsageDescription</code>)</strong>: Saves exported photos to Apple Photos without requesting full library read access (importing uses the privacy-preserving system PhotosPicker).</li>
+<li><strong>Hotspot Configuration (<code>NEHotspotConfiguration</code>)</strong>: Joins your camera's Wi‑Fi Direct hotspot using <code>joinOnce</code> for the current session only after you scan its QR code or tap connect.</li>
+</ul>
+
+<h3>Android Permissions</h3>
+<ul>
+<li><strong>USB Host</strong>: Connects directly to your own camera over USB‑C / OTG for PTP card browsing and PC Remote tethering.</li>
+<li><strong>Camera (<code>CAMERA</code>)</strong>: Used solely to scan camera Wi‑Fi QR codes in real time; never captures or stores camera video/photos.</li>
+<li><strong>Bluetooth &amp; Nearby Wi‑Fi Devices (<code>BLUETOOTH_SCAN</code> / <code>BLUETOOTH_CONNECT</code> / <code>NEARBY_WIFI_DEVICES</code>)</strong>: Discovers nearby compatible Sony and Fujifilm cameras and connects to camera Wi‑Fi Direct hotspots; declared with <code>neverForLocation</code> on Android 12+.</li>
+<li><strong>Optional Foreground Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>, OFF by default)</strong>: Used only when (1) you explicitly opt in to <em>Live Tether GPS Geotagging</em> in Settings to embed coordinates locally into tethered photo EXIF/sidecars while the app is in the foreground, or (2) required by Android 12 and below to scan BLE/Wi‑Fi devices. The App <strong>NEVER requests background location (<code>ACCESS_BACKGROUND_LOCATION</code>) or foreground-service location (<code>FOREGROUND_SERVICE_LOCATION</code>)</strong> and never transmits location off your device.</li>
+<li><strong>Local Network &amp; Connected-Device Foreground Service (<code>ACCESS_WIFI_STATE</code> / <code>CHANGE_WIFI_STATE</code> / <code>INTERNET</code> / <code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code>)</strong>: Used exclusively for local camera PTP/IP, SSH Access Auth tunnels, and Wireless FTP inbox transfers (never contacts developer servers), keeping active camera transfers alive via a <code>connectedDevice</code> foreground notification.</li>
+<li><strong>Media Export &amp; System Pickers (MediaStore / SAF / Android 8–9 legacy write permission)</strong>: We do <strong>NOT</strong> request broad gallery read permissions (<code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_VIDEO</code>). Imports use Android's system file/photo pickers; exports save to <code>Pictures/Lutgo</code> and downloaded videos to <code>Movies/Lutgo</code>.</li>
+</ul>
+
+<p>You can revoke any permission at any time in system Settings. Disabling a tether or optional location permission only affects that feature and never blocks offline RAW / HIF editing and export.</p>
+
+<h2>4. Data Stored Locally on Your Device</h2>
+<ul>
+<li><strong>Imported / Tethered Media</strong>: Stored inside the App's private sandbox for browsing and editing. You can delete individual or batch-selected items anytime, and uninstalling the App removes all sandbox files (exported files in Apple Photos or Android <code>Pictures/Lutgo</code> / <code>Movies/Lutgo</code> remain in your system gallery).</li>
+<li><strong>Edit Sidecars, Star Ratings &amp; Preferences</strong>: Per-photo adjustment sidecars, star ratings, edited/exported flags, favorite looks, and export preferences are stored locally in UserDefaults / SharedPreferences and app-private storage; cleared upon uninstall or clearing app data.</li>
+<li><strong>System Backups</strong>: If you enable iCloud, Android Backup, or computer backups, local app data may be included per your OS backup settings without passing through our servers.</li>
+<li><strong>Camera Originals</strong>: Original files on your camera's memory cards are never modified.</li>
+</ul>
+<p>We never upload, sell, or monetize any locally stored data.</p>
+
+<h2>5. Distribution Channels &amp; Voluntary Feedback</h2>
+<p>When distributed via Apple TestFlight or Google Play Closed Testing, Apple or Google may process store/installation/crash diagnostics under their own privacy policies. When downloading Android APKs from GitHub Releases or Lanzou, the download page is governed by that platform's terms; once installed, the App sends zero telemetry to any store, mirror, or developer.</p>
+<p>If you voluntarily contact us by email, GitHub Issues, TestFlight feedback, or our beta group, we receive only the information you choose to share (text, screenshots, device/camera model) solely to respond and fix bugs.</p>
+
+<h2>6. No Sale, Rental, or Sharing of Personal Information</h2>
+<p>Because the App collects no personal information, we never sell, rent, or share personal information with third parties. If any future version introduces data-collecting features (such as accounts or cloud sync), we will update this policy and ask for your consent beforehand.</p>
+
+<h2>7. Frameworks, Open-Source Libraries &amp; Trademarks</h2>
+<p><strong>iOS / iPadOS</strong> uses Apple system frameworks (SwiftUI, ImageIO/CoreImage, Network, CoreBluetooth, ImageCaptureCore, PhotosUI) with no third-party analytics or ad SDKs.</p>
+<p><strong>Android</strong> uses AndroidX, Jetpack Compose, and CameraX with zero ads, analytics, push, or GMS SDKs. All bundled open-source libraries run strictly offline on-device without external reporting:</p>
+<ul>
+<li><strong>LibRaw</strong>: Local decoding of Sony <code>.ARW</code>, Fujifilm <code>.RAF</code>, and <code>.DNG</code> camera RAW files.</li>
+<li><strong>libde265</strong>: Local decoding of Sony 10-bit 4:2:2 / 4:2:0 <code>.HIF</code> / HEIF images.</li>
+<li><strong>kvazaar</strong>: Local offline HEVC Intra encoder providing universal HEIF export fallback across Android 8.0+.</li>
+<li><strong>JSch</strong>: Local SSH client for LAN port-forwarding to cameras with SSH Access Authentication enabled.</li>
+<li><strong>ZXing</strong>: Local offline QR code decoder for camera Wi‑Fi QR codes.</li>
+</ul>
+<p>Sony and Fujifilm are trademarks of their respective owners and are mentioned solely to describe file-format compatibility and color profiles. Lutgo Mobile is not affiliated with, sponsored by, or endorsed by Sony Corporation or FUJIFILM Corporation.</p>
+
+<h2>8. Children's Privacy</h2>
+<p>The App is not directed at children under 14 and does not knowingly collect personal information from children (it collects no personal information at all). If you believe we have inadvertently received children's data via email feedback, contact us below and we will promptly delete it.</p>
+
+<h2>9. Data Retention &amp; Security</h2>
+<ul>
+<li>We store no photos or personal information on servers; local files remain on your device until you delete them, clear app data, or uninstall the App.</li>
+<li>Please protect your device with a screen lock and avoid importing highly sensitive media onto shared devices.</li>
+</ul>
+
+<h2>10. Your Rights</h2>
+<p>Because we hold no personal data on servers, you have full direct control on your device to view, export, or delete any file or uninstall the App. For any privacy questions or requests, email us below and we will respond promptly.</p>
+
+<h2>11. Third-Party Links</h2>
+<p>The App contains no embedded third-party ads or social logins. Opening external support or privacy links from Settings launches your system browser under the destination page's terms.</p>
+
+<h2>12. Changes to This Policy</h2>
+<p>We may update this policy as features or legal requirements evolve, posting the updated version and effective date on this page.</p>
+
+<h2>13. Contact Us</h2>
+<p>Developer: Yunpeng Zhao (Independent Developer, Lutgo)<br>Email: <a href="mailto:zhaoyp997@gmail.com">zhaoyp997@gmail.com</a><br>Privacy Policy URL: https://hearts-ace.github.io/lutgo-mobile/privacy.html</p>
+</div>
 </main>
-<footer>Lutgo Mobile · <a href="index.html">下载页</a> · <a href="support.html">支持</a></footer>
+<footer>
+  <span data-lang="zh">Lutgo Mobile · <a href="index.html" data-internal-page="index.html">下载页</a> · <a href="support.html" data-internal-page="support.html">支持</a></span>
+  <span data-lang="en">Lutgo Mobile · <a href="index.html?lang=en" data-internal-page="index.html">Downloads</a> · <a href="support.html?lang=en" data-internal-page="support.html">Support</a></span>
+</footer>
+<script>
+(function(){
+  var TITLES={
+    zh:'Lutgo Mobile 隐私政策',
+    en:'Lutgo Mobile Privacy Policy'
+  };
+  function applyLang(lang,persist){
+    lang=(lang==='en')?'en':'zh';
+    document.documentElement.setAttribute('data-active-lang',lang);
+    document.documentElement.lang=(lang==='en')?'en':'zh-CN';
+    document.title=TITLES[lang];
+    document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.getAttribute('data-set-lang')===lang?'true':'false');
+    });
+    document.querySelectorAll('a[data-internal-page]').forEach(function(a){
+      var page=a.getAttribute('data-internal-page');
+      a.setAttribute('href',lang==='en'?(page+'?lang=en'):page);
+    });
+    if(persist){
+      try{localStorage.setItem('lutgo_lang',lang);}catch(e){}
+      try{
+        var u=new URL(location.href);
+        u.searchParams.set('lang',lang);
+        history.replaceState(null,'',u.pathname+u.search+u.hash);
+      }catch(e){}
+    }
+  }
+  var initial=document.documentElement.getAttribute('data-active-lang')||'zh';
+  applyLang(initial,false);
+  document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+    btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-set-lang'),true);});
+  });
+})();
+</script>
 </body>
 </html>

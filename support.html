@@ -1,14 +1,31 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-active-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lutgo Mobile 支持</title>
+<script>
+(function(){
+  try{
+    var p=new URLSearchParams(location.search).get('lang');
+    var s=localStorage.getItem('lutgo_lang');
+    var l=(p==='en'||p==='zh')?p:((s==='en'||s==='zh')?s:(/^zh/i.test(navigator.language||'')?'zh':'en'));
+    document.documentElement.setAttribute('data-active-lang',l);
+    document.documentElement.lang=(l==='en')?'en':'zh-CN';
+  }catch(e){}
+})();
+</script>
 <style>
 :root{color-scheme:light dark}
 *{box-sizing:border-box}
+html[data-active-lang="en"] [data-lang="zh"],
+html[data-active-lang="zh"] [data-lang="en"]{display:none !important}
 body{margin:0;padding:32px 18px 56px;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;color:#1d1d1f;background:#f5f5f7}
-main{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:34px 30px 40px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+main{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:24px 30px 40px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.top-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.lang-pill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#f0f0f5;border:1px solid #d1d1d6}
+.lang-pill button{appearance:none;border:0;background:transparent;color:#6e6e73;font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang-pill button[aria-pressed="true"]{background:#1d1d1f;color:#fff}
 h1{font-size:28px;line-height:1.3;margin:0 0 6px}
 h2{font-size:19px;margin:30px 0 8px;border-top:1px solid #e7e7ec;padding-top:22px}
 p,li{color:#33333a}
@@ -18,27 +35,46 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .meta{color:#6e6e73;font-size:14px;margin:0 0 6px}
 .tag{display:inline-block;font-size:12px;border:1px solid #d1d1d6;border-radius:999px;padding:2px 9px;color:#6e6e73;margin:0 6px 4px 0}
 footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-align:center}
-@media (prefers-color-scheme:dark){body{background:#0d0d10;color:#f2f2f7}main{background:#1c1c1f;box-shadow:none}p,li{color:#d6d6dd}h2{border-color:#323238}.meta,footer{color:#9a9aa3}.tag{border-color:#48484f;color:#a0a0aa}}
-@media (max-width:560px){body{padding:14px 10px 36px}main{padding:22px 18px 30px;border-radius:12px}h1{font-size:24px}h2{font-size:17px}}
+@media (prefers-color-scheme:dark){
+  body{background:#0d0d10;color:#f2f2f7}
+  main{background:#1c1c1f;box-shadow:none}
+  .lang-pill{background:#28282e;border-color:#48484f}
+  .lang-pill button{color:#a0a0aa}
+  .lang-pill button[aria-pressed="true"]{background:#d9b36c;color:#111114}
+  p,li{color:#d6d6dd}
+  h2{border-color:#323238}
+  .meta,footer{color:#9a9aa3}
+  .tag{border-color:#48484f;color:#a0a0aa}
+}
+@media (max-width:560px){body{padding:14px 10px 36px}main{padding:18px 18px 30px;border-radius:12px}h1{font-size:24px}h2{font-size:17px}}
 </style>
 </head>
 <body>
 <main>
+<div class="top-bar">
+  <div class="lang-pill" role="group" aria-label="Language switch">
+    <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<!-- ==================== CHINESE ==================== -->
+<div data-lang="zh">
 <h1>Lutgo Mobile 支持</h1>
 <p class="meta"><span class="tag">iOS / Android 公开内测</span><span class="tag">iOS 17.0+ / Android 8.0+</span></p>
 <p>遇到问题或有建议？请先看下面的常见问题，仍无法解决就发邮件给我们，并附上手机型号、系统版本（iOS / Android）、相机型号/固件、操作步骤和截图或录屏。</p>
 
-<h2>没有索尼相机，可以试哪些功能？</h2>
-<p>可以完整试用本地 RAW 与 <code>.HIF</code> 显影。打开 App →「联机」页 →「本地导入 RAW（无需连相机）」→「文件 / 读卡器」选择本地 <code>.ARW</code> / <code>.RAF</code> / <code>.DNG</code> 或索尼 10-bit 4:2:2 <code>.HIF</code>（也可用「系统相册」导入）；或直接在「显影台」用文件夹/照片按钮导入。载入后默认在「机内」档自动还原拍摄时的索尼创意外观 / 自定义 LUT 或富士胶片模拟，也可自由切换全部滤镜并在「光影」「色彩」「细节」「几何」中精细调色，最后一键导出并保存到系统相册。</p>
+<h2>没有相机，可以试哪些功能？</h2>
+<p>可以完整试用本地 RAW 与 <code>.HIF</code> 显影。打开 App →「联机」页 →「本地导入 RAW（无需连相机）」→「文件 / 读卡器」选择本地 <code>.ARW</code> / <code>.RAF</code> / <code>.DNG</code> 或索尼 10-bit 4:2:2 <code>.HIF</code>（也可用「系统相册」导入）；或直接在「显影台」/「图库」导入。载入后默认在「机内」档自动还原拍摄时的索尼创意外观 / 自定义 LUT 或富士胶片模拟，也可自由切换全部滤镜并在「光影」「色彩」「质感」「细节」中精细调色（含四通道色调曲线、物理光学辉光、胶片颗粒与交互式裁切），最后一键导出并保存到系统相册。</p>
 
 <h2>支持哪些相机？</h2>
-<p>联机传图面向索尼 Alpha 系列中支持相应传输方式的机型（例如 A7M5、A7R V、A7 IV、A6700 等）。不同机型与固件对 USB 卡槽/PC Remote、Wi‑Fi PTP/IP、SSH 访问认证、FTP 推送、双卡槽、二维码/蓝牙的支持存在差异；某个连接方式能否使用，以你的机身、固件与线材实际表现为准。本地导入显影同时支持索尼 <code>.ARW</code> / <code>.HIF</code> 与富士 <code>.RAF</code>（含 GFX100RF 与 X-Trans 机型）。欢迎通过下方邮箱反馈你的机型与体验。</p>
+<p>联机传图面向<strong>索尼 Alpha 系列</strong>（例如 A7M5、A7R V、A7 IV 含 4.0 固件、A6700 等）与<strong>富士相机</strong>（含 GFX100RF 及支持蓝牙/Wi-Fi/USB-C 联机的 X/GFX 机型）。不同机型与固件对 USB 卡槽/PC Remote、Wi‑Fi PTP/IP、SSH 访问认证、FTP 推送、双卡槽、二维码/蓝牙的支持存在差异；某个连接方式能否使用，以你的机身、固件与线材实际表现为准。本地导入显影同时支持索尼 <code>.ARW</code> / <code>.HIF</code>、富士 <code>.RAF</code> 与通用 <code>.DNG</code>。欢迎通过下方邮箱反馈你的机型与体验。</p>
 
 <h2>Android 版如何安装 APK？提示「未知来源」怎么办？</h2>
 <ul>
-<li>国内推荐在系统浏览器打开 <a href="https://wwayb.lanzouw.com/s/lutgo" target="_blank" rel="noopener">蓝奏云高速下载链接</a>（访问密码 <code>1111</code>）获取最新 APK 安装包（微信内打开请先点右上角「在浏览器中打开」）；也可前往备用 <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Release 最新版页面</a> 下载并查看校验值。</li>
+<li>海外或有 Google Play 环境推荐加入 <a href="index.html" data-internal-page="index.html">Google Play 封闭式内测</a>（自动更新）；国内直装推荐在系统浏览器打开 <a href="https://wwayb.lanzouw.com/s/lutgo" target="_blank" rel="noopener">蓝奏云高速下载链接</a>（访问密码 <code>1111</code>）获取最新 APK 安装包（微信内打开请先点右上角「在浏览器中打开」）；也可前往备用 <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Release 最新版页面</a> 下载并查看校验值。</li>
 <li>点击 APK 安装时，若系统提示安全拦截或禁止安装未知应用，请在系统弹窗中为当前浏览器或文件管理器开启「允许安装未知应用」后继续。</li>
-<li>如设备此前安装过早期调试包导致「签名冲突 / 无法更新」，先卸载旧版再安装最新正式内测包即可（已导出到相册的成片不受影响）。</li>
+<li>如设备此前安装过早期调试包或不同渠道签名包导致「签名冲突 / 无法更新」，先卸载旧版再安装最新正式内测包即可（已导出到相册的成片不受影响）。</li>
 </ul>
 
 <h2>USB-C / OTG 连不上或看不到卡内照片？</h2>
@@ -52,9 +88,15 @@ footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-alig
 <h2>Wi‑Fi / 相机热点 / 蓝牙与 SSH 访问认证连接失败？</h2>
 <ul>
 <li><strong>iOS（0.1.0）</strong>：Wi‑Fi PTP/IP 需在相机端关闭「访问认证（Access Authentication）」；当前 iOS 版本暂不支持 SSH 访问认证方式，若相机开启认证请先关闭或改用 USB‑C。</li>
-<li><strong>Android</strong>：已原生支持索尼 A7M5 / A7R V 等机型的<strong>扫码一键连 Wi‑Fi 热点、蓝牙快捷唤醒以及 SSH 访问认证（Access Authentication）联机</strong>。首次扫码或蓝牙配对时，请允许「相机」「附近设备 / 蓝牙」（Android 12 及以下系统按 Android 规范需授予位置权限以扫描 Wi‑Fi/蓝牙，本 App 不会记录或上传任何位置信息）。</li>
-<li>若扫码后系统未能自动加入相机热点：iOS 请确认已开启「本地网络」权限；两端均可按 App 显示的 SSID / 密码在系统 Wi‑Fi 设置中手动连接相机热点，再切回 App 点击连接。</li>
+<li><strong>Android</strong>：已原生支持索尼（含 A7M5 / A7R V / A7 IV 等）与富士相机的<strong>扫码一键连 Wi‑Fi 热点、蓝牙快捷唤醒以及索尼 SSH 访问认证（Access Authentication）联机</strong>。首次扫码或蓝牙配对时，请允许「相机」「附近设备 / 蓝牙」（Android 12 及以下系统按 Android 规范需授予位置权限以扫描 Wi‑Fi/蓝牙）。</li>
+<li>若扫码后系统未能自动加入相机热点：iOS 请确认已开启「本地网络」权限；两端均可按 App 显示的 SSID / 密码在系统 Wi‑Fi 设置中手动连接相机热点，再切回 App 点击「连接相机 Wi‑Fi 热点」。</li>
 <li>确认手机与相机处于同一局域网/热点，并暂时关闭 VPN 或网络代理。</li>
+</ul>
+
+<h2>边拍边传 GPS 地理标记如何开启？会后台定位或上传位置吗？</h2>
+<ul>
+<li>该功能<strong>默认关闭</strong>，可在 Android 版「设置 → 边拍边传 GPS 地理标记」中按需手动开启并授予「使用应用期间」前台定位权限。</li>
+<li>开启后仅在 App 处于前台联机接收照片时获取当前位置并写入你本地照片的 EXIF 与侧车文件；<strong>绝不申请后台定位权限，不上传、不共享任何位置信息</strong>，可随时在设置中关闭。</li>
 </ul>
 
 <h2>无线 FTP 收件箱收不到照片？</h2>
@@ -67,23 +109,131 @@ footer{max-width:760px;margin:16px auto 0;font-size:13px;color:#86868b;text-alig
 
 <h2>支持索尼 10-bit 4:2:2 .HIF 吗？导出的照片保存在哪里？</h2>
 <ul>
-<li><strong>原生 .HIF 解码与多格式导出</strong>：Android 内测版内置原生 10-bit 4:2:2 <code>.HIF</code> 解码器，可直接导入并套用滤镜调色；导出支持 <code>JPG</code>、<code>HEIF</code>、<code>PNG</code> 三种格式并保留完整 EXIF（Android 8.0+ 全机型均支持硬件/软件双轨 HEIF 编码，无需系统自带 HEIC 编码器）。</li>
+<li><strong>原生 .HIF 解码与多格式导出</strong>：Android 内测版内置原生 10-bit 4:2:2 <code>.HIF</code> 解码器，可直接导入并套用滤镜调色；导出支持高画质真 <code>4:4:4 JPG</code>、<code>HEIF</code>、<code>PNG</code> 三种格式并保留完整 EXIF（Android 8.0+ 全机型均支持硬件/软件双轨 HEIF 编码，无需系统自带 HEIC 编码器）。</li>
 <li><strong>iOS 保存路径</strong>：点击右上角「导出 JPG」，首次授权「仅添加照片」后成片直接保存到系统「照片」相册；App 不申请完整相册读取权限（从相册导入使用系统 PhotosPicker 亲手勾选）。若误点拒绝，请在「设置 → Lutgo Mobile → 照片」改为允许添加。</li>
 <li><strong>Android 保存路径</strong>：导出的成品照片保存至系统相册 <code>Pictures/Lutgo</code> 目录，从相机卡槽下载的视频保存至 <code>Movies/Lutgo</code> 目录（Android 10+ 通过系统 MediaStore 自动写入；Android 8–9 首次导出时请允许存储写入权限）。</li>
 </ul>
 
 <h2>我的照片会被上传吗？</h2>
-<p>不会。iOS 与 Android 双端的所有 RAW / HIF 导入、显影和导出均在你的设备本地离线完成；本 App 没有账号、统计、广告、追踪或第三方分析 SDK（Android 版亦无 Google Play 服务依赖），不会向开发者服务器上传你的照片或个人信息。详见 <a href="privacy.html">隐私政策</a>。</p>
+<p>不会。iOS 与 Android 双端的所有 RAW / HIF 导入、显影和导出均在你的设备本地离线完成；本 App 没有账号、统计、广告、追踪或第三方分析 SDK（Android 版亦无 Google Play 服务依赖），不会向开发者服务器上传你的照片或个人信息。详见 <a href="privacy.html" data-internal-page="privacy.html">隐私政策</a>。</p>
 
 <h2>怎么删除导入的照片或数据？</h2>
-<p>在 App 内删除对应照片，或在编辑页使用删除按钮；卸载 App 会清除 App 私有沙盒中的导入副本、调色参数与偏好。已经保存到系统相册（iOS「照片」或 Android <code>Pictures/Lutgo</code> / <code>Movies/Lutgo</code>）的成片不会被卸载删除，请在系统相册中自行管理。</p>
+<p>在 App 内（图库或收件箱支持单删与多选批量删除）删除对应照片，或在显影台长按底部胶片条删除；卸载 App 会清除 App 私有沙盒中的导入副本、调色参数与偏好。已经保存到系统相册（iOS「照片」或 Android <code>Pictures/Lutgo</code> / <code>Movies/Lutgo</code>）的成片不会被卸载删除，请在系统相册中自行管理。</p>
 
 <h2>TestFlight 测试版 90 天后过期怎么办？</h2>
-<p>iOS TestFlight 的每个测试 build 有效期为 90 天，到期会提醒更新；收到新 build 后请在 TestFlight 中更新。Android 内测 APK 无 90 天过期限制，新版本将持续通过<a href="index.html">下载落地页</a>与微信测试群发布。</p>
+<p>iOS TestFlight 的每个测试 build 有效期为 90 天，到期会提醒更新；收到新 build 后请在 TestFlight 中更新。Android 内测版无 90 天过期限制，新版本将持续通过 Google Play 封闭式内测、<a href="index.html" data-internal-page="index.html">下载落地页</a>与微信测试群发布。</p>
 
 <h2>联系我们</h2>
-<p>反馈邮箱：zhaoyp997@gmail.com<br>下载主页：<a href="index.html">index.html</a> · 隐私政策：<a href="privacy.html">privacy.html</a></p>
+<p>反馈邮箱：zhaoyp997@gmail.com<br>下载主页：<a href="index.html" data-internal-page="index.html">index.html</a> · 隐私政策：<a href="privacy.html" data-internal-page="privacy.html">privacy.html</a></p>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div data-lang="en">
+<h1>Lutgo Mobile Support</h1>
+<p class="meta"><span class="tag">iOS / Android Public Beta</span><span class="tag">iOS 17.0+ / Android 8.0+</span></p>
+<p>Running into an issue or have a suggestion? Check the FAQ below first. If you still need help, email us with your phone model, OS version (iOS / Android), camera model &amp; firmware, steps to reproduce, and screenshots or a screen recording.</p>
+
+<h2>What can I try without a camera connected?</h2>
+<p>You can try the full local RAW and <code>.HIF</code> develop pipeline right away. Open the app → <strong>Tether</strong> tab → <strong>Import Local RAW</strong> → <strong>Files / Card Reader</strong> and pick any local <code>.ARW</code>, <code>.RAF</code>, <code>.DNG</code>, or Sony 10-bit 4:2:2 <code>.HIF</code> file (or import from Gallery / Library / Develop Studio). Lutgo automatically restores your in-camera Sony Creative Look / Custom LUT or Fujifilm Film Simulation, lets you switch all looks, fine-tune Tone, 4-channel Tone Curve, Color/HSL, Optical Glow, Film Grain, and Interactive Crop, and export directly to your gallery.</p>
+
+<h2>Which cameras are supported?</h2>
+<p>Direct tethering supports <strong>Sony Alpha</strong> bodies (e.g., A7M5, A7R V, A7 IV incl. firmware 4.0+, A6700, etc.) and <strong>Fujifilm</strong> bodies (e.g., GFX100RF and compatible X/GFX cameras over Bluetooth, Wi‑Fi, or USB‑C). Exact availability of USB Card Browser, PC Remote, Wi‑Fi PTP/IP, SSH Access Authentication, Wireless FTP, dual card slots, and QR/BLE pairing varies by camera model and firmware. Local RAW develop supports Sony <code>.ARW</code> / <code>.HIF</code>, Fujifilm <code>.RAF</code>, and standard <code>.DNG</code>. Feel free to email us your camera model and feedback!</p>
+
+<h2>How do I install the Android beta? What if Android warns about "Unknown sources"?</h2>
+<ul>
+<li>For automatic updates on Google Play devices, join our <a href="index.html?lang=en" data-internal-page="index.html">Google Play Closed Testing</a> track (3 quick steps on the landing page).</li>
+<li>For direct APK installation without Google Play, download the signed release APK from <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Releases (Latest)</a> (or the China Lanzou mirror <a href="https://wwayb.lanzouw.com/s/lutgo" target="_blank" rel="noopener">wwayb.lanzouw.com/s/lutgo</a>, password <code>1111</code>).</li>
+<li>When tapping the APK, allow <strong>Install unknown apps</strong> for your browser or file manager if prompted.</li>
+<li>If switching between a sideloaded APK and the Google Play build (or an older debug package) causes a signature conflict, uninstall the older build first — your exported photos in <code>Pictures/Lutgo</code> and <code>Movies/Lutgo</code> will NOT be deleted.</li>
+</ul>
+
+<h2>USB-C / OTG won't connect or shows no photos on the card?</h2>
+<ul>
+<li>Use a data-capable USB‑C cable (not a charge-only cable) and a proper OTG adapter if needed.</li>
+<li>Ensure the camera is powered on with a memory card inserted. USB Card Browse and PC Remote (live tether / remote shutter) are separate USB modes on the camera — switch to the mode indicated in the app.</li>
+<li><strong>Android tip</strong>: Tap <strong>Allow Lutgo Mobile to access this USB device</strong> when prompted. Some OEM phones (OPPO, vivo, OnePlus, Realme, etc.) require enabling <strong>OTG Connection</strong> under <em>System Settings → Additional Settings</em>.</li>
+<li>If still undetected, replug the cable, check app permissions, or restart the app.</li>
+</ul>
+
+<h2>Wi‑Fi / Camera Hotspot / Bluetooth / SSH Access Authentication issues?</h2>
+<ul>
+<li><strong>iOS (0.1.0)</strong>: Wi‑Fi PTP/IP requires turning off <em>Access Authentication</em> on the camera; iOS 0.1.0 does not yet support SSH Access Authentication (turn it off or use USB‑C).</li>
+<li><strong>Android</strong>: Natively supports Sony &amp; Fujifilm <strong>QR one-tap hotspot join, Bluetooth quick wake/connect, and Sony SSH Access Authentication</strong>. Grant <em>Camera</em> and <em>Nearby devices / Bluetooth</em> when prompted (Android 12 and below require system location permission for BLE/Wi‑Fi scanning per Android platform rules).</li>
+<li>If Android/iOS doesn't auto-join the camera hotspot: confirm <em>Local Network</em> permission on iOS, or connect manually to the camera Wi‑Fi SSID/password shown in the app under system Wi‑Fi settings, then return and tap <strong>Connect Camera Wi‑Fi Hotspot</strong>.</li>
+<li>Ensure phone and camera are on the same hotspot/LAN and temporarily disable any VPN or proxy.</li>
+</ul>
+
+<h2>How does Live Tether GPS Geotagging work? Does it track me in the background?</h2>
+<ul>
+<li>GPS geotagging is <strong>OFF by default</strong>. You can opt in anytime in Android <strong>Settings → Live Tether GPS Geotagging</strong> using foreground-only (<em>While using the app</em>) location permission.</li>
+<li>Coordinates are written strictly locally into your tethered photo EXIF / sidecar files while the app is actively used in the foreground. <strong>Lutgo NEVER requests background location and NEVER uploads or shares your location.</strong></li>
+</ul>
+
+<h2>Wireless FTP Inbox isn't receiving photos?</h2>
+<ul>
+<li>Enable <strong>Wireless FTP Inbox</strong> in the app and copy the displayed IP address, port, username, and password into your camera's FTP Transfer settings.</li>
+<li><strong>iOS</strong>: Keep the app in the foreground with the screen awake (the app prevents auto-lock while tethering); backgrounding pauses FTP until resumed.</li>
+<li><strong>Android</strong>: Active tethering runs a connected-device foreground service notification to keep transfers alive. On aggressive OEM battery savers, set Lutgo Mobile's battery optimization to <strong>Unrestricted</strong>.</li>
+<li>Make sure camera and phone share the same hotspot/Wi‑Fi and enable Passive Mode (PASV) on the camera.</li>
+</ul>
+
+<h2>Are Sony 10-bit 4:2:2 .HIF files supported? Where are exported photos saved?</h2>
+<ul>
+<li><strong>Native .HIF &amp; Pro Formats</strong>: Android includes a native 10-bit 4:2:2 <code>.HIF</code> decoder and exports full-EXIF true <code>4:4:4 JPG</code>, <code>HEIF</code> (hardware + offline software fallback across Android 8.0+), and <code>PNG</code>.</li>
+<li><strong>iOS</strong>: Tap <strong>Export JPG</strong> and allow <em>Add Photos Only</em> — exports save directly to Apple Photos (full photo library read access is never requested; imports use the system PhotosPicker).</li>
+<li><strong>Android</strong>: Exported photos save to <code>Pictures/Lutgo</code> and downloaded camera videos save to <code>Movies/Lutgo</code> via MediaStore (Android 8–9 prompts for legacy write storage permission on first export).</li>
+</ul>
+
+<h2>Are my photos ever uploaded?</h2>
+<p>No. Every RAW/HIF import, develop render, and export runs 100% locally offline on your device. Lutgo Mobile has no accounts, analytics, ads, trackers, or third-party telemetry SDKs (and no Google Play Services dependency). See our <a href="privacy.html?lang=en" data-internal-page="privacy.html">Privacy Policy</a>.</p>
+
+<h2>How do I delete imported photos or app data?</h2>
+<p>Delete individual or batch-selected photos inside the Library or Inbox tabs, or long-press a photo on the Develop Studio filmstrip. Uninstalling the app removes all sandbox copies, edit sidecars, and preferences. Photos already exported to Apple Photos or Android <code>Pictures/Lutgo</code> / <code>Movies/Lutgo</code> stay safely in your system gallery.</p>
+
+<h2>What happens when an iOS TestFlight build expires after 90 days?</h2>
+<p>Each iOS TestFlight build is valid for 90 days; simply update to the newest build inside TestFlight when prompted. Android beta builds have no 90-day expiration and update via Google Play Closed Testing, the <a href="index.html?lang=en" data-internal-page="index.html">download page</a>, and GitHub Releases.</p>
+
+<h2>Contact Us</h2>
+<p>Email: <a href="mailto:zhaoyp997@gmail.com">zhaoyp997@gmail.com</a><br>Downloads: <a href="index.html?lang=en" data-internal-page="index.html">index.html</a> · Privacy Policy: <a href="privacy.html?lang=en" data-internal-page="privacy.html">privacy.html</a> · <a href="https://github.com/Hearts-Ace/lutgo-mobile/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+</div>
 </main>
-<footer>Lutgo Mobile · <a href="index.html">下载页</a> · <a href="privacy.html">隐私政策</a></footer>
+<footer>
+  <span data-lang="zh">Lutgo Mobile · <a href="index.html" data-internal-page="index.html">下载页</a> · <a href="privacy.html" data-internal-page="privacy.html">隐私政策</a></span>
+  <span data-lang="en">Lutgo Mobile · <a href="index.html?lang=en" data-internal-page="index.html">Downloads</a> · <a href="privacy.html?lang=en" data-internal-page="privacy.html">Privacy Policy</a></span>
+</footer>
+<script>
+(function(){
+  var TITLES={
+    zh:'Lutgo Mobile 支持',
+    en:'Lutgo Mobile Support & FAQ'
+  };
+  function applyLang(lang,persist){
+    lang=(lang==='en')?'en':'zh';
+    document.documentElement.setAttribute('data-active-lang',lang);
+    document.documentElement.lang=(lang==='en')?'en':'zh-CN';
+    document.title=TITLES[lang];
+    document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.getAttribute('data-set-lang')===lang?'true':'false');
+    });
+    document.querySelectorAll('a[data-internal-page]').forEach(function(a){
+      var page=a.getAttribute('data-internal-page');
+      a.setAttribute('href',lang==='en'?(page+'?lang=en'):page);
+    });
+    if(persist){
+      try{localStorage.setItem('lutgo_lang',lang);}catch(e){}
+      try{
+        var u=new URL(location.href);
+        u.searchParams.set('lang',lang);
+        history.replaceState(null,'',u.pathname+u.search+u.hash);
+      }catch(e){}
+    }
+  }
+  var initial=document.documentElement.getAttribute('data-active-lang')||'zh';
+  applyLang(initial,false);
+  document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+    btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-set-lang'),true);});
+  });
+})();
+</script>
 </body>
 </html>

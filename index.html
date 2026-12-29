@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-active-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lutgo Mobile · iOS &amp; Android 内测下载与交流群</title>
-<meta name="description" content="Lutgo Mobile 索尼相机直连传图 & 硬件级 16-bit 线性 RAW 实时显影 App：iOS TestFlight 与 Android 双端公开内测下载及微信测试群。">
+<meta name="description" content="Lutgo Mobile camera tethering & hardware-grade 16-bit linear RAW studio for iOS & Android: Sony & Fujifilm tethering, offline RAW/HIF develop, public beta downloads.">
+<script>
+(function(){
+  try{
+    var p=new URLSearchParams(location.search).get('lang');
+    var s=localStorage.getItem('lutgo_lang');
+    var l=(p==='en'||p==='zh')?p:((s==='en'||s==='zh')?s:(/^zh/i.test(navigator.language||'')?'zh':'en'));
+    document.documentElement.setAttribute('data-active-lang',l);
+    document.documentElement.lang=(l==='en')?'en':'zh-CN';
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --bg:#0b0b0e;
@@ -16,17 +27,48 @@
   --gold-hi:#ebd097;
 }
 *{box-sizing:border-box}
+html[data-active-lang="en"] [data-lang="zh"],
+html[data-active-lang="zh"] [data-lang="en"]{display:none !important}
 body{
   margin:0;
-  padding:28px 16px 56px;
+  padding:20px 16px 56px;
   font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
   color:var(--ink);
   background:radial-gradient(circle at 50% -10%, rgba(217,179,108,.14), transparent 55%), var(--bg);
 }
 main{max-width:560px;margin:0 auto}
+.lang-bar{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:6px;
+}
+.lang-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  border-radius:999px;
+  background:rgba(21,21,26,.92);
+  border:1px solid rgba(217,179,108,.35);
+}
+.lang-pill button{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  padding:6px 11px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+}
+.lang-pill button[aria-pressed="true"]{
+  background:linear-gradient(135deg, var(--gold-hi), var(--gold));
+  color:#111114;
+}
 .hero{
   text-align:center;
-  padding:18px 8px 24px;
+  padding:14px 8px 24px;
 }
 .badge{
   display:inline-block;
@@ -235,83 +277,208 @@ footer a{color:var(--gold);text-decoration:none;margin:0 8px}
 </head>
 <body>
 <main>
-  <section class="hero">
-    <span class="badge">iOS &amp; Android 公开内测</span>
-    <h1>Lutgo Mobile</h1>
-    <p class="sub">相机直连传图 &amp; 硬件级 RAW 实时显影工具<br>100% 本地离线运算 · 零上传 · 无账号</p>
-  </section>
-
-  <section class="card">
-    <h2>📲 iOS &amp; Android 双端公开内测</h2>
-    <p>选择对应平台立即体验。如在微信内打开，请点右上角「在浏览器 / Safari 中打开」以顺畅下载或唤起 TestFlight。</p>
-    <div class="cta-grid">
-      <a class="btn-primary" href="https://testflight.apple.com/join/dzdsN6Gp" target="_blank" rel="noopener">
-        <span>🍎 加入 iOS TestFlight</span>
-        <small>iOS 17.0+ · 0.1.0 (2)</small>
-      </a>
-      <a class="btn-primary" href="https://wwayb.lanzouw.com/s/lutgo" target="_blank" rel="noopener">
-        <span>🤖 下载 Android 内测版</span>
-        <small>Android 8.0+ · 蓝奏云高速（密码：1111）</small>
-      </a>
+  <div class="lang-bar">
+    <div class="lang-pill" role="group" aria-label="Language switch">
+      <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
-    <div class="sub-links">
-      Android 备用下载：<a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Release 最新版 APK 与更新日志</a>
-    </div>
+  </div>
 
-    <div class="play-box">
-      <h3>▶️ 加入 Google Play 封闭式内测（按顺序 3 步加入）</h3>
-      <div class="play-steps">
-        <a class="play-step-btn" href="https://groups.google.com/g/lutgo-mobile-testers" target="_blank" rel="noopener">① 加入 Google 群组</a>
-        <a class="play-step-btn" href="https://play.google.com/apps/testing/com.lutgo.lutgo" target="_blank" rel="noopener">② 网页确认参与测试</a>
-        <a class="play-step-btn" href="https://play.google.com/store/apps/details?id=com.lutgo.lutgo" target="_blank" rel="noopener">③ Google Play 安装</a>
+  <!-- ==================== CHINESE ==================== -->
+  <div data-lang="zh">
+    <section class="hero">
+      <span class="badge">iOS &amp; Android 公开内测</span>
+      <h1>Lutgo Mobile</h1>
+      <p class="sub">相机直连传图 &amp; 硬件级 RAW 实时显影工具<br>100% 本地离线运算 · 零上传 · 无账号</p>
+    </section>
+
+    <section class="card">
+      <h2>📲 iOS &amp; Android 双端公开内测</h2>
+      <p>选择对应平台立即体验。如在微信内打开，请点右上角「在浏览器 / Safari 中打开」以顺畅下载或唤起 TestFlight。</p>
+      <div class="cta-grid">
+        <a class="btn-primary" href="https://testflight.apple.com/join/dzdsN6Gp" target="_blank" rel="noopener">
+          <span>🍎 加入 iOS TestFlight</span>
+          <small>iOS 17.0+ · 0.1.0 (2)</small>
+        </a>
+        <a class="btn-primary" href="https://wwayb.lanzouw.com/s/lutgo" target="_blank" rel="noopener">
+          <span>🤖 下载 Android 内测版</span>
+          <small>Android 8.0+ · 蓝奏云高速（密码：1111）</small>
+        </a>
       </div>
-      <p class="play-tip">请确保浏览器与 Play 商店登录同一 Gmail 账号（如曾安装本地 APK 请先卸载再切换），保持安装 14 天即可助力正式上架！</p>
-    </div>
-
-    <div class="platform-notes">
-      <div class="platform-box">
-        <h3>🍎 iOS / iPadOS 安装说明（TestFlight · 0.1.0 (2)）</h3>
-        <ol class="steps">
-          <li>先在 App Store 安装官方 <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">TestFlight</a>（需 iOS 17.0 及以上）。</li>
-          <li>点击上方按钮进入公开测试页，点击「接受 / 安装」。</li>
-          <li>无相机也可使用「本地导入 RAW」体验完整显影管线。</li>
-        </ol>
+      <div class="sub-links">
+        Android 备用下载：<a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Release 最新版 APK 与更新日志</a>
       </div>
-      <div class="platform-box">
-        <h3>🤖 Android 安装说明（APK 直装）</h3>
-        <ol class="steps">
-          <li>支持 Android 8.0 及以上，无需 Google Play 服务，适配主流国产与海外机型。</li>
-          <li>国内推荐点击上方<strong>蓝奏云高速下载</strong>（访问密码 <code>1111</code>）获取最新安装包 APK；海外或需校验完整性可使用 <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Release 最新版直链</a>（安装时请允许「安装未知应用」）。</li>
-          <li>原生支持 USB-C OTG 传图、扫码连热点、蓝牙 SSH 认证与本地 10-bit <code>.HIF</code> / RAW 显影。</li>
-        </ol>
+
+      <div class="play-box">
+        <h3>▶️ 加入 Google Play 封闭式内测（按顺序 3 步加入）</h3>
+        <div class="play-steps">
+          <a class="play-step-btn" href="https://groups.google.com/g/lutgo-mobile-testers" target="_blank" rel="noopener">① 加入 Google 群组</a>
+          <a class="play-step-btn" href="https://play.google.com/apps/testing/com.lutgo.lutgo" target="_blank" rel="noopener">② 网页确认参与测试</a>
+          <a class="play-step-btn" href="https://play.google.com/store/apps/details?id=com.lutgo.lutgo" target="_blank" rel="noopener">③ Google Play 安装</a>
+        </div>
+        <p class="play-tip">请确保浏览器与 Play 商店登录同一 Gmail 账号（如曾安装本地 APK 请先卸载再切换），保持安装 14 天即可助力正式上架！</p>
       </div>
-    </div>
-  </section>
 
-  <section class="card">
-    <h2>💬 微信内测交流群（LutGo 测试群）</h2>
-    <p>长按或使用微信扫描下方二维码进群，反馈机身兼容、连接体验与色彩建议。</p>
-    <div class="qr-wrap">
-      <img src="assets/wechat-group-qr.jpg" alt="LutGo 测试群微信二维码">
-    </div>
-    <p class="hint">二维码 7 天内有效（当前至 1 月 1 日），失效后将在此页更新</p>
-  </section>
+      <div class="platform-notes">
+        <div class="platform-box">
+          <h3>🍎 iOS / iPadOS 安装说明（TestFlight · 0.1.0 (2)）</h3>
+          <ol class="steps">
+            <li>先在 App Store 安装官方 <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">TestFlight</a>（需 iOS 17.0 及以上）。</li>
+            <li>点击上方按钮进入公开测试页，点击「接受 / 安装」。</li>
+            <li>无相机也可使用「本地导入 RAW」体验完整显影管线。</li>
+          </ol>
+        </div>
+        <div class="platform-box">
+          <h3>🤖 Android 安装说明（APK 直装）</h3>
+          <ol class="steps">
+            <li>支持 Android 8.0 及以上，无需 Google Play 服务，适配主流国产与海外机型。</li>
+            <li>国内推荐点击上方<strong>蓝奏云高速下载</strong>（访问密码 <code>1111</code>）获取最新安装包 APK；海外或需校验完整性可使用 <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Release 最新版直链</a>（安装时请允许「安装未知应用」）。</li>
+            <li>原生支持索尼与富士相机联机（USB-C OTG、扫码连热点、蓝牙唤醒、SSH 访问认证、无线 FTP）及本地 10-bit <code>.HIF</code> / <code>.ARW</code> / <code>.RAF</code> 实时显影。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
-  <section class="card">
-    <h2>✨ 核心亮点</h2>
-    <ul class="features">
-      <li><strong>16-bit 线性 RAW 管线 &amp; 机内外观 1:1 还原</strong>多光源联合校准与跨机身色彩对齐，自动读取并还原索尼创意外观 / 机内自定义 LUT 与富士胶片模拟，手机端实时切换与调色。</li>
-      <li><strong>USB-C / 无线扫码蓝牙 / FTP 全场景传图</strong>支持索尼 Alpha 相机 USB-C 选片 / PC Remote、扫码一键连 Wi-Fi、蓝牙配对（Android 支持 SSH 访问认证）、无线 FTP 边拍边传及本地读卡器导入。</li>
-      <li><strong>原生 10-bit 4:2:2 .HIF 解码 &amp; 多格式直出</strong>支持索尼 .ARW、富士 .RAF、.DNG 及 10-bit 4:2:2 .HIF 原生解码，保留 EXIF 导出 JPG / HEIF / PNG（Android 8.0+ 全机型支持 HEIF 导出）。</li>
-      <li><strong>纯本地零上传</strong>无服务器、无账号、无追踪、无广告，所有 RAW 解码、显影与导出均在设备本地离线完成。</li>
-    </ul>
-  </section>
+    <section class="card">
+      <h2>💬 微信内测交流群（LutGo 测试群）</h2>
+      <p>长按或使用微信扫描下方二维码进群，反馈机身兼容、连接体验与色彩建议。</p>
+      <div class="qr-wrap">
+        <img src="assets/wechat-group-qr.jpg" alt="LutGo 测试群微信二维码">
+      </div>
+      <p class="hint">二维码 7 天内有效（当前至 1 月 1 日），失效后将在此页更新</p>
+    </section>
 
-  <footer>
-    <a href="support.html">使用与连接帮助</a> ·
-    <a href="privacy.html">隐私政策</a> ·
-    <a href="https://github.com/Hearts-Ace/lutgo-mobile" target="_blank" rel="noopener">GitHub 仓库</a>
-  </footer>
+    <section class="card">
+      <h2>✨ 核心亮点</h2>
+      <ul class="features">
+        <li><strong>索尼 &amp; 富士双品牌相机联机</strong>支持索尼 Alpha 相机 USB-C 选片 / PC Remote、扫码一键连 Wi-Fi、蓝牙唤醒（支持 SSH 访问认证）与无线 FTP 边拍边传；同步支持富士相机蓝牙唤醒、Wi-Fi / USB-C 联机及 <code>.RAF</code> 原片解析。</li>
+        <li><strong>16-bit 线性 RAW 管线 &amp; 机内外观 1:1 还原</strong>多光源联合校准与跨机身色彩对齐，自动读取并还原索尼创意外观（支持 0%–100% 强度调节）、机内自定义 LUT 与富士胶片模拟，手机端实时切换与调色。</li>
+        <li><strong>物理光学辉光、银盐颗粒与专业显影台</strong>内置黑柔、41° 光晕、电影拉丝鬼影、多轴夫琅禾费星芒与 CMY 胶片颗粒，配备四通道交互式色调曲线、交互式裁切与图库星标批量管理。</li>
+        <li><strong>原生 10-bit 4:2:2 .HIF 解码 &amp; 高画质直出</strong>支持 <code>.ARW</code>、<code>.RAF</code>、<code>.DNG</code> 及 <code>.HIF</code> 原生解码，保留 EXIF 导出真 4:4:4 JPG / HEIF / PNG；纯本地离线运行，零上传、无追踪、无广告。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="support.html" data-internal-page="support.html">使用与连接帮助</a> ·
+      <a href="privacy.html" data-internal-page="privacy.html">隐私政策</a> ·
+      <a href="https://github.com/Hearts-Ace/lutgo-mobile" target="_blank" rel="noopener">GitHub 仓库</a>
+    </footer>
+  </div>
+
+  <!-- ==================== ENGLISH ==================== -->
+  <div data-lang="en">
+    <section class="hero">
+      <span class="badge">iOS &amp; Android Public Beta</span>
+      <h1>Lutgo Mobile</h1>
+      <p class="sub">Direct Camera Tethering &amp; Hardware-Grade 16-bit Linear RAW Studio<br>100% Local &amp; Offline · Zero Uploads · No Account</p>
+    </section>
+
+    <section class="card">
+      <h2>📲 iOS &amp; Android Public Beta</h2>
+      <p>Choose your platform below to get started. Works on iPhones, iPads, Android phones, foldables, and tablets with zero ads or tracking.</p>
+      <div class="cta-grid">
+        <a class="btn-primary" href="https://testflight.apple.com/join/dzdsN6Gp" target="_blank" rel="noopener">
+          <span>🍎 Join iOS TestFlight</span>
+          <small>iOS 17.0+ · 0.1.0 (2)</small>
+        </a>
+        <a class="btn-primary" href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">
+          <span>🤖 Download Android APK</span>
+          <small>Android 8.0+ · GitHub Latest Release</small>
+        </a>
+      </div>
+      <div class="sub-links">
+        China Fast Mirror (Lanzou): <a href="https://wwayb.lanzouw.com/s/lutgo" target="_blank" rel="noopener">wwayb.lanzouw.com/s/lutgo</a> (Password: <code>1111</code>)
+      </div>
+
+      <div class="play-box">
+        <h3>▶️ Join Google Play Closed Testing (3 Quick Steps)</h3>
+        <div class="play-steps">
+          <a class="play-step-btn" href="https://groups.google.com/g/lutgo-mobile-testers" target="_blank" rel="noopener">1. Join Google Group</a>
+          <a class="play-step-btn" href="https://play.google.com/apps/testing/com.lutgo.lutgo" target="_blank" rel="noopener">2. Become a Tester</a>
+          <a class="play-step-btn" href="https://play.google.com/store/apps/details?id=com.lutgo.lutgo" target="_blank" rel="noopener">3. Install on Play</a>
+        </div>
+        <p class="play-tip">Sign into your browser and the Google Play Store with the same Gmail account (uninstall any sideloaded APK first if switching to Play). Keeping the app installed for 14 days helps bring Lutgo Mobile to Google Play production!</p>
+      </div>
+
+      <div class="platform-notes">
+        <div class="platform-box">
+          <h3>🍎 iOS / iPadOS Install Guide (TestFlight · 0.1.0 (2))</h3>
+          <ol class="steps">
+            <li>Install Apple's official <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">TestFlight</a> app from the App Store (iOS 17.0+).</li>
+            <li>Tap the TestFlight button above and choose <strong>Accept / Install</strong>.</li>
+            <li>No camera nearby? Use <strong>Import Local RAW</strong> to explore the full 16-bit develop pipeline.</li>
+          </ol>
+        </div>
+        <div class="platform-box">
+          <h3>🤖 Android Install Guide (Direct APK)</h3>
+          <ol class="steps">
+            <li>Supports Android 8.0+ (<code>minSdk 26</code> / <code>targetSdk 36</code>, 16 KB aligned) with zero Google Play Services required.</li>
+            <li>Download the signed release APK from <a href="https://github.com/Hearts-Ace/lutgo-mobile/releases/latest" target="_blank" rel="noopener">GitHub Releases (Latest)</a> (includes SHA-256 &amp; signing certificate verification), or use the <a href="https://wwayb.lanzouw.com/s/lutgo" target="_blank" rel="noopener">Lanzou mirror</a> (password <code>1111</code>). Allow <em>Install unknown apps</em> when prompted.</li>
+            <li>Supports Sony &amp; Fujifilm tethering (USB-C OTG, QR Wi-Fi, BLE wake, SSH Access Auth, Wireless FTP) plus local 10-bit <code>.HIF</code> / <code>.ARW</code> / <code>.RAF</code> develop.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>✨ Core Highlights</h2>
+      <ul class="features">
+        <li><strong>Dual-Brand Tethering (Sony &amp; Fujifilm)</strong>Connect Sony Alpha bodies via USB-C Card Browser / PC Remote, QR Wi-Fi hotspot, BLE quick wake (with native SSH Access Authentication), or Wireless FTP; plus Fujifilm BLE wake, Wi-Fi / USB-C tethering, and <code>.RAF</code> decoding.</li>
+        <li><strong>16-bit Linear RAW &amp; 1:1 In-Camera Looks</strong>Multi-illuminant calibration and cross-body color alignment that automatically restores Sony Creative Looks (with 0%–100% Filter Strength), custom <code>.bin</code> LUTs, and Fujifilm Film Simulations in real time.</li>
+        <li><strong>Physical Optical Glow, Film Grain &amp; Pro Studio</strong>Includes Black Mist, 41° TIR Halation, Anamorphic Streaks &amp; Ghosts, Multi-Axis Fraunhofer RGB Starburst, CMY Silver-Halide Grain, 4-channel Tone Curve, Interactive Crop, and a full Photo Library with star ratings &amp; batch operations.</li>
+        <li><strong>Native 10-bit 4:2:2 .HIF &amp; True 4:4:4 Export</strong>Native decoding for <code>.ARW</code>, <code>.RAF</code>, <code>.DNG</code>, and 10-bit <code>.HIF</code>; export full-EXIF true 4:4:4 JPEG, universal HEIF, or PNG. 100% local &amp; offline with zero accounts, ads, or analytics.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>💬 Feedback &amp; Community</h2>
+      <p>Report camera compatibility or feature requests on <a href="https://github.com/Hearts-Ace/lutgo-mobile/issues" target="_blank" rel="noopener" style="color:var(--gold)">GitHub Issues</a>, email <a href="mailto:zhaoyp997@gmail.com" style="color:var(--gold)">zhaoyp997@gmail.com</a>, or join our Chinese WeChat beta group via QR below:</p>
+      <div class="qr-wrap">
+        <img src="assets/wechat-group-qr.jpg" alt="LutGo WeChat Beta Group QR Code">
+      </div>
+      <p class="hint">WeChat QR is valid for 7 days and refreshed here upon renewal</p>
+    </section>
+
+    <footer>
+      <a href="support.html?lang=en" data-internal-page="support.html">Support &amp; FAQ</a> ·
+      <a href="privacy.html?lang=en" data-internal-page="privacy.html">Privacy Policy</a> ·
+      <a href="https://github.com/Hearts-Ace/lutgo-mobile/blob/main/README_EN.md" target="_blank" rel="noopener">GitHub README</a>
+    </footer>
+  </div>
 </main>
+<script>
+(function(){
+  var TITLES={
+    zh:'Lutgo Mobile · iOS & Android 内测下载与交流群',
+    en:'Lutgo Mobile · iOS & Android Public Beta Downloads'
+  };
+  function applyLang(lang,persist){
+    lang=(lang==='en')?'en':'zh';
+    document.documentElement.setAttribute('data-active-lang',lang);
+    document.documentElement.lang=(lang==='en')?'en':'zh-CN';
+    document.title=TITLES[lang];
+    document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.getAttribute('data-set-lang')===lang?'true':'false');
+    });
+    document.querySelectorAll('a[data-internal-page]').forEach(function(a){
+      var page=a.getAttribute('data-internal-page');
+      a.setAttribute('href',lang==='en'?(page+'?lang=en'):page);
+    });
+    if(persist){
+      try{localStorage.setItem('lutgo_lang',lang);}catch(e){}
+      try{
+        var u=new URL(location.href);
+        u.searchParams.set('lang',lang);
+        history.replaceState(null,'',u.pathname+u.search+u.hash);
+      }catch(e){}
+    }
+  }
+  var initial=document.documentElement.getAttribute('data-active-lang')||'zh';
+  applyLang(initial,false);
+  document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+    btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-set-lang'),true);});
+  });
+})();
+</script>
 </body>
 </html>
